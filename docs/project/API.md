@@ -10,6 +10,7 @@
 
 - data/jcc_matches.db：由 logparse/build_match_db.py 从 5 局 JSON 生成
 - data/jcc_static.db：静态库
+- data/jcc_comps.db：comp/build_comps.py 生成的 8 人阵容码（当前 40 行）
 
 重建：
 
@@ -29,6 +30,10 @@
 | GET | /api/matches/{id}/items?chair= | 玩家装备栏 |
 | GET | /api/matches/{id}/hex | 海克斯 |
 | GET | /api/matches/{id}/snapshots | 自己/观察快照 |
+| GET | /api/comps?patch=&limit= | 阵容码列表 |
+| GET | /api/comps/{comp_key} | 阵容码 + 8 人记录 |
+| GET | /api/comps/stats?patch= | 阵容统计（COMP-103 前为空） |
+| GET | /api/matches/{id}/comps | 该局 8 人阵容码 |
 | GET | /api/static/units?q= | 单位搜索 |
 | GET | /api/static/items?q= | 装备搜索 |
 | GET | /api/static/augments?q= | 海克斯搜索 |

@@ -3,29 +3,29 @@ window.DASHBOARD_DATA = {
   "project": {
     "id": "jcc-coach",
     "name": "金铲铲陪练",
-    "stage": "comp-spec-v0",
+    "stage": "comp-records-v0",
     "repo": "https://github.com/yezhuangzhuang/jcc-coach",
     "updated": "2026-12-02",
     "owner": "lead"
   },
-  "stage": "comp-spec-v0",
+  "stage": "comp-records-v0",
   "cycle": {
-    "id": "2026-W53",
+    "id": "2026-W54",
     "start": "2026-12-02",
-    "end": "2027-01-03",
-    "outcome": "定义阵容码与评分口径"
+    "end": "2027-01-10",
+    "outcome": "5 局 40 人阵容码提取"
   },
-  "headline": "W53 阵容码与评分口径 v0 已定；W54 从 5 局提取 40 条真阵容码。",
+  "headline": "W54 5 局 40 条 8 人阵容码已入库；W55 补 8 个缺失名次后做评分。",
   "ring": {
-    "value": 33,
+    "value": 67,
     "label": "M2 阵容码"
   },
   "health": {
-    "label": "M1 数据层完成 · M2 口径已定"
+    "label": "M1 数据层完成 · M2 已入库"
   },
   "stats": {
-    "done": 17,
-    "total": 36,
+    "done": 19,
+    "total": 37,
     "wip": 0,
     "blocked": 0,
     "evidence": 100
@@ -48,8 +48,8 @@ window.DASHBOARD_DATA = {
     {
       "id": "3",
       "name": "8 人阵容码 + 实时评分",
-      "progress": 20,
-      "achieved": "口径 v0 已定：comp_key / comp_code / comp_family；8 人相对评分公式；置信度规则。缺口：5 局 40 人提取、评分验证。",
+      "progress": 50,
+      "achieved": "5 局 40 条 8 人阵容码；unknown=0；high 26 / medium 13 / low 1；全部带 patch。缺口：8 个名次缺失，评分未算。",
       "tone": "amber"
     },
     {
@@ -85,18 +85,18 @@ window.DASHBOARD_DATA = {
     },
     {
       "tone": "good",
-      "title": "W53 阵容码口径已定",
-      "body": "comp_key / comp_code / comp_family 三层；8 人相对评分公式；最终名次不进公式，避免结果反推。"
+      "title": "W54 40 条阵容码已入库",
+      "body": "5 局 × 8 人；unknown=0；全部带 patch s19-19.19.1；API 可查。"
     },
     {
       "tone": "warn",
-      "title": "还没有 40 条真阵容码",
-      "body": "口径只是纸面；W54 COMP-102 才从 5 局提取 40 人，先看 unknown 比例和 comp_code 可读性。"
+      "title": "8 个名次缺失",
+      "body": "活到最后的玩家日志没给最终名次；不补名次就不能算 top4/win rate。"
     },
     {
       "tone": "good",
       "title": "下一步只有一个",
-      "body": "W54 只做 COMP-102：5 局 × 8 人提取阵容码；先不写完整评分。"
+      "body": "W55 只做 COMP-103：先补 8 个名次，再做评分和 10 条人工抽样。"
     }
   ],
   "milestones": [
@@ -112,14 +112,14 @@ window.DASHBOARD_DATA = {
       "title": "Data Layer v1",
       "target": "2026-12-13",
       "status": "Done",
-      "progress": 78
+      "progress": 80
     },
     {
       "id": "M2",
       "title": "Comp DB v1",
       "target": "2026-12-20",
       "status": "In Progress",
-      "progress": 25
+      "progress": 50
     },
     {
       "id": "M3",
@@ -151,34 +151,46 @@ window.DASHBOARD_DATA = {
       "owner": "lead"
     },
     {
-      "id": "COMP-101",
-      "title": "定义阵容码与评分口径",
+      "id": "E4",
+      "title": "数据库问答 v1",
+      "status": "Backlog",
+      "owner": "lead"
+    },
+    {
+      "id": "COMP-102",
+      "title": "从 5 局提取 8 人阵容码",
       "status": "Done",
       "owner": "lead"
     },
     {
-      "id": "DEC-001",
-      "title": "阵容码定义/评分口径",
+      "id": "QA-101",
+      "title": "全库检索层",
       "status": "Backlog",
       "owner": "lead"
     },
     {
-      "id": "DEC-002",
-      "title": "装备 hero 字段语义",
+      "id": "QA-102",
+      "title": "引用与拒答",
       "status": "Backlog",
       "owner": "lead"
     },
     {
-      "id": "DEC-005",
-      "title": "日志独占的采集触发",
+      "id": "QA-103",
+      "title": "问答评测集",
+      "status": "Backlog",
+      "owner": "lead"
+    },
+    {
+      "id": "DEC-003",
+      "title": "问答模型/范围/拒答",
       "status": "Backlog",
       "owner": "lead"
     }
   ],
   "ready": [
     {
-      "id": "COMP-102",
-      "title": "从 5 局提取 8 人阵容码",
+      "id": "COMP-103",
+      "title": "实时评分与验证",
       "status": "Ready",
       "owner": "lead"
     }

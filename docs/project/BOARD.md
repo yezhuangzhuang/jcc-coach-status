@@ -3,14 +3,13 @@
 > 自动生成，勿手改。源：tools/project_snapshot.json。
 > GitHub Issues/Milestones 是 durable 记录；本文件是可读镜像。
 
-## Backlog（17）
+## Backlog（16）
 
 | ID | 工作项 | 类型 | Area | Milestone | Owner | 验收/证据 |
 |---|---|---|---|---|---|---|
 | E4 | 数据库问答 v1 | Epic | QA | M3 | lead | 全库问答 + 引用 + 拒答 + 评测 |
 | E5 | 局内决策 v1 | Epic | Decision | M4 | lead | 可插拔接口 + 事件流 + 回放 |
 | E6 | 产品化 v1 | Epic | UI | M5 | lead | 日常入口 + 反馈闭环 |
-| COMP-103 | 实时评分与验证 | Task | Comp | M2 | lead | 评分可复算；与人工判断抽样一致/差异有解释 |
 | QA-101 | 全库检索层 | Task | QA | M3 | lead | 问题能检索到单位/装备/海克斯/羁绊/对局 |
 | QA-102 | 引用与拒答 | Task | QA | M3 | lead | 每个答案带 source/version；无依据明确拒答 |
 | QA-103 | 问答评测集 | Task | QA | M3 | lead | 50 题含事实/边界/拒答；报告准确率与错误类型 |
@@ -29,7 +28,7 @@
 
 | ID | 工作项 | 类型 | Area | Milestone | Owner | 验收/证据 |
 |---|---|---|---|---|---|---|
-| COMP-102 | 从 5 局提取 8 人阵容码 | Task | Comp | M2 | lead | 每局 8 人 comp_code + board/items 证据 |
+| COMP-103 | 实时评分与验证 | Task | Comp | M2 | lead | 评分可复算；与人工判断抽样一致/差异有解释 |
 
 ## In Progress（1）
 
@@ -45,7 +44,7 @@
 
 （无）
 
-## Done（17）
+## Done（19）
 
 | ID | 工作项 | 类型 | Area | Milestone | Owner | 验收/证据 |
 |---|---|---|---|---|---|---|
@@ -66,3 +65,5 @@
 | LOG-102 | 规范化对局 schema + API | Task | Log | M1 | lead | logparse/build_match_db.py; api/server.py; data/jcc_matches.db; docs/project/API.md; docs/acceptance/log-102-2026-12-02.md; tests/test_match_db.py |
 | DATA-102 | 静态数据查询 API | Task | Static | M1 | lead | api/server.py (/api/static/*); docs/project/API.md |
 | COMP-101 | 定义阵容码与评分口径 | Decision | Comp | M2 | lead | docs/project/COMP.md; docs/project/DECISIONS/ADR-0006-comp-code-and-scoring.md |
+| COMP-102 | 从 5 局提取 8 人阵容码 | Task | Comp | M2 | lead | comp/build_comps.py; data/jcc_comps.db; docs/project/COMP.md; tests/test_comp.py |
+| DATA-103 | 版本边界与 patch 注册表 | Task | Log | M1 | lead | tools/patch_registry.py; data/patches.json; docs/project/DECISIONS/ADR-0007-patch-boundary.md; tests/test_patch_registry.py |
