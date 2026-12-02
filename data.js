@@ -258,7 +258,7 @@ window.DASHBOARD_DATA = {
       "level": "高",
       "prob": "中",
       "impact": "高",
-      "mitigation": "watcher 只处理可读且稳定的文件；关闭后自动补采；不承诺 0 秒"
+      "mitigation": "watcher 默认 10 分钟轮询 + 30 秒稳定窗口；关闭后自动补采；不承诺 0 秒"
     },
     {
       "id": "R3",
