@@ -5,7 +5,7 @@
 ## 现在
 
 - 项目：金铲铲陪练
-- 阶段：data-layer-v0.1
+- 阶段：data-layer-v1
 - 当前 cycle：2026-W52（2026-12-02 → 2026-12-27）
 - 本 cycle 唯一结果：规范化对局 schema + 查询 API
 - 仓库：https://github.com/yezhuangzhuang/jcc-coach
@@ -31,13 +31,8 @@
 |---|---|---|---|---|
 | E1 | 静态数据 v1 | Done | Epic | lead |
 | E2 | 对局数据 v1 | Done | Epic | lead |
-| E4 | 数据库问答 v1 | Backlog | Epic | lead |
 | LOG-102 | 规范化对局 schema + API | Done | Task | lead |
 | DATA-102 | 静态数据查询 API | Done | Task | lead |
-| COMP-103 | 实时评分与验证 | Backlog | Task | lead |
-| QA-101 | 全库检索层 | Backlog | Task | lead |
-| QA-102 | 引用与拒答 | Backlog | Task | lead |
-| QA-103 | 问答评测集 | Backlog | Task | lead |
 
 ## 进行中
 

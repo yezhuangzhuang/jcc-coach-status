@@ -3,12 +3,12 @@ window.DASHBOARD_DATA = {
   "project": {
     "id": "jcc-coach",
     "name": "金铲铲陪练",
-    "stage": "data-layer-v0.1",
+    "stage": "data-layer-v1",
     "repo": "https://github.com/yezhuangzhuang/jcc-coach",
     "updated": "2026-12-02",
     "owner": "lead"
   },
-  "stage": "data-layer-v0.1",
+  "stage": "data-layer-v1",
   "cycle": {
     "id": "2026-W52",
     "start": "2026-12-02",
@@ -157,12 +157,6 @@ window.DASHBOARD_DATA = {
       "owner": "lead"
     },
     {
-      "id": "E4",
-      "title": "数据库问答 v1",
-      "status": "Backlog",
-      "owner": "lead"
-    },
-    {
       "id": "LOG-102",
       "title": "规范化对局 schema + API",
       "status": "Done",
@@ -172,30 +166,6 @@ window.DASHBOARD_DATA = {
       "id": "DATA-102",
       "title": "静态数据查询 API",
       "status": "Done",
-      "owner": "lead"
-    },
-    {
-      "id": "COMP-103",
-      "title": "实时评分与验证",
-      "status": "Backlog",
-      "owner": "lead"
-    },
-    {
-      "id": "QA-101",
-      "title": "全库检索层",
-      "status": "Backlog",
-      "owner": "lead"
-    },
-    {
-      "id": "QA-102",
-      "title": "引用与拒答",
-      "status": "Backlog",
-      "owner": "lead"
-    },
-    {
-      "id": "QA-103",
-      "title": "问答评测集",
-      "status": "Backlog",
       "owner": "lead"
     }
   ],

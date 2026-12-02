@@ -32,13 +32,8 @@ ul{padding-left:20px} li{margin:4px 0}
 <table><tr><th>ID</th><th>工作项</th><th>状态</th><th>类型</th><th>Owner</th></tr>
 <tr><td>E1</td><td>静态数据 v1</td><td><span class='tag done'>Done</span></td><td>Epic</td><td>lead</td></tr>
 <tr><td>E2</td><td>对局数据 v1</td><td><span class='tag done'>Done</span></td><td>Epic</td><td>lead</td></tr>
-<tr><td>E4</td><td>数据库问答 v1</td><td><span class='tag '>Backlog</span></td><td>Epic</td><td>lead</td></tr>
 <tr><td>LOG-102</td><td>规范化对局 schema + API</td><td><span class='tag done'>Done</span></td><td>Task</td><td>lead</td></tr>
 <tr><td>DATA-102</td><td>静态数据查询 API</td><td><span class='tag done'>Done</span></td><td>Task</td><td>lead</td></tr>
-<tr><td>COMP-103</td><td>实时评分与验证</td><td><span class='tag '>Backlog</span></td><td>Task</td><td>lead</td></tr>
-<tr><td>QA-101</td><td>全库检索层</td><td><span class='tag '>Backlog</span></td><td>Task</td><td>lead</td></tr>
-<tr><td>QA-102</td><td>引用与拒答</td><td><span class='tag '>Backlog</span></td><td>Task</td><td>lead</td></tr>
-<tr><td>QA-103</td><td>问答评测集</td><td><span class='tag '>Backlog</span></td><td>Task</td><td>lead</td></tr>
 </table>
 <h2>下一步 Ready</h2><ul>
 <li><b>COMP-101</b> 定义阵容码与评分口径 — 写清 comp_code 定义、8 人比较、评分公式、置信度（M）</li>
@@ -110,7 +105,7 @@ ul{padding-left:20px} li{margin:4px 0}
 <tr><td>OPS-006</td><td>GitHub Issues 与 Milestones 镜像</td><td>Task</td><td>Governance</td><td>M0</td><td>https://github.com/yezhuangzhuang/jcc-coach/issues; tools/issue_map.json</td></tr>
 <tr><td>DATA-101</td><td>静态库每日刷新 + 版本 diff</td><td>Task</td><td>Static</td><td>M1</td><td>static_data/refresh.py; data/refresh_report.json; data/static_active.json; docs/acceptance/data-101-2026-12-02.md; tests/test_refresh.py</td></tr>
 <tr><td>LOG-101</td><td>全量对局 watcher</td><td>Task</td><td>Log</td><td>M1</td><td>logparse/watch.py; data/watch_report.json; docs/acceptance/log-101-2026-12-02.md; tests/test_watcher.py</td></tr>
-<tr><td>LOG-102</td><td>规范化对局 schema + API</td><td>Task</td><td>Log</td><td>M1</td><td>logparse/build_match_db.py; api/server.py; data/jcc_matches.db; docs/project/API.md; tests/test_match_db.py</td></tr>
+<tr><td>LOG-102</td><td>规范化对局 schema + API</td><td>Task</td><td>Log</td><td>M1</td><td>logparse/build_match_db.py; api/server.py; data/jcc_matches.db; docs/project/API.md; docs/acceptance/log-102-2026-12-02.md; tests/test_match_db.py</td></tr>
 <tr><td>DATA-102</td><td>静态数据查询 API</td><td>Task</td><td>Static</td><td>M1</td><td>api/server.py (/api/static/*); docs/project/API.md</td></tr>
 </table>
 <h2>本地文档</h2><ul>
