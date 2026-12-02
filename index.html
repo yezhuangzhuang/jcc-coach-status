@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>金铲铲陪练 · 项目驾驶舱</title>
+  <title>金铲铲陪练 · 需求驾驶舱</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -13,99 +13,85 @@
       <div class="logo">JCC</div>
       <div>
         <h1>金铲铲陪练</h1>
-        <p>项目驾驶舱 · <span id="stage">data-layer-v0.1</span></p>
+        <p>需求驾驶舱 · <span id="stage">comp-stats-partial</span></p>
       </div>
     </div>
     <div class="top-actions">
-      <span class="health" id="health">项目健康</span>
-      <a class="btn ghost" href="https://github.com/yezhuangzhuang/jcc-coach-status/blob/main/STATUS.md">状态文档</a>
-      <a class="btn" href="https://github.com/yezhuangzhuang/jcc-coach-status/blob/main/STATUS.md" target="_blank" rel="noreferrer">公开页</a>
+      <span class="health" id="health">加载中</span>
+      <a class="btn ghost" href="https://github.com/yezhuangzhuang/jcc-coach-status/blob/main/STATUS.md" target="_blank" rel="noreferrer">状态文档</a>
     </div>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="hero-copy">
-        <div class="eyebrow" id="cycle-label">当前 cycle</div>
-        <h2 id="cycle-outcome">项目可观测</h2>
-        <p class="hero-sub" id="hero-sub">M0 Project OS 已完成；数据层 v0.1 可用；下一步进入全量对局 watcher。</p>
+    <section class="focus">
+      <div class="focus-main">
+        <div class="eyebrow" id="focus-eyebrow">当前服务需求</div>
+        <h2 id="focus-title">8 人对战数据库</h2>
+        <div class="chain" id="focus-chain">需求 3 → M2 → W55 → COMP-103</div>
+        <p class="focus-reason" id="focus-reason"></p>
+        <div class="focus-next"><b>下一步</b><span id="focus-next"></span></div>
         <div class="hero-actions">
           <a class="btn" href="#requirements">看五条需求</a>
+          <a class="btn ghost" href="#timeline">看需求时间线</a>
           <a class="btn ghost" href="#data">看数据体检</a>
-          <a class="btn ghost" href="https://github.com/yezhuangzhuang/jcc-coach-status/blob/main/docs/project/ROADMAP.md">路线图</a>
         </div>
       </div>
-      <div class="ring" id="ring" style="--p:100">
-        <div class="ring-inner">
-          <b id="ring-value">100%</b>
-          <span id="ring-label">M0 治理</span>
+      <div class="ring" id="ring" style="--p:60">
+        <div class="ring-inner"><b id="ring-value">60%</b><span id="ring-label">需求 3</span></div>
+      </div>
+    </section>
+
+    <section id="requirements">
+      <div class="section-head"><h2>五条需求，各自到哪</h2><span class="muted">先看需求，再看周编号</span></div>
+      <div class="req-grid" id="req-grid"></div>
+    </section>
+
+    <section class="two-col">
+      <div class="panel focus-detail">
+        <div class="section-head"><h2>W55 到底在干什么</h2><span class="muted">需求 → 里程碑 → 周 → 任务</span></div>
+        <div id="focus-detail"></div>
+      </div>
+      <div class="panel">
+        <div class="section-head"><h2>编号翻译器</h2><span class="muted">以后不再甩裸编号</span></div>
+        <div class="legend">
+          <div><b>R1–R5</b><span>五条需求</span></div>
+          <div><b>E1–E6</b><span>Epic 工作流</span></div>
+          <div><b>W49–W58</b><span>周 cycle</span></div>
+          <div><b>DATA / LOG / COMP / QA / DEC</b><span>工作域</span></div>
+          <div><b>101 / 102 / 103</b><span>任务序号</span></div>
         </div>
       </div>
+    </section>
+
+    <section id="timeline">
+      <div class="section-head"><h2>需求时间线</h2><span class="muted">W55 在需求 3 这一行，不是孤立的</span></div>
+      <div class="timeline-wrap"><div id="timeline-body"></div></div>
     </section>
 
     <section class="stat-grid" id="stats"></section>
 
     <section class="two-col">
-      <div class="panel" id="requirements">
-        <div class="panel-head">
-          <h2>五条需求，现在到哪</h2>
-          <span class="muted">不要被“整体完成”误导，3/4/5 还没开始</span>
-        </div>
-        <div class="req-list" id="req-list"></div>
+      <div class="panel">
+        <div class="section-head"><h2>数据体检</h2><span class="muted">静态库 + 5 局日志</span></div>
+        <div class="data-summary" id="data-summary"></div>
+        <div class="match-grid" id="matches"></div>
       </div>
       <div class="panel">
-        <div class="panel-head">
-          <h2>现在最该知道</h2>
-          <span class="muted">一句话结论</span>
-        </div>
-        <div class="attention" id="attention"></div>
+        <div class="section-head"><h2>风险</h2><span class="muted">前 4 条</span></div>
+        <div class="risk-list" id="risks"></div>
       </div>
     </section>
 
     <section class="panel">
-      <div class="panel-head">
-        <h2>里程碑</h2>
-        <span class="muted">M0 已完成；M1 是下一个硬仗</span>
-      </div>
-      <div class="timeline" id="timeline"></div>
-    </section>
-
-    <section class="two-col">
-      <div class="panel">
-        <div class="panel-head"><h2>当前 cycle</h2><span class="muted" id="cycle-meta"></span></div>
-        <div class="task-list" id="current"></div>
-      </div>
-      <div class="panel">
-        <div class="panel-head"><h2>下一步 Ready</h2><span class="muted">按顺序，不并行</span></div>
-        <div class="task-list" id="ready"></div>
-      </div>
-    </section>
-
-    <section class="panel" id="data">
-      <div class="panel-head">
-        <h2>数据体检</h2>
-        <span class="muted">静态库 + 5 局真实日志</span>
-      </div>
-      <div class="data-summary" id="data-summary"></div>
-      <div class="match-grid" id="matches"></div>
-    </section>
-
-    <section class="two-col">
-      <div class="panel">
-        <div class="panel-head"><h2>风险</h2><span class="muted">前 4 条</span></div>
-        <div class="risk-list" id="risks"></div>
-      </div>
-      <div class="panel">
-        <div class="panel-head"><h2>决策队列</h2><span class="muted">还没拍板的，不藏</span></div>
-        <div class="decision-list" id="decisions"></div>
-      </div>
+      <div class="section-head"><h2>决策队列</h2><span class="muted">还没拍板的，不藏</span></div>
+      <div class="decision-list" id="decisions"></div>
     </section>
   </main>
 
   <footer>
-    <span>本地源：tools/project_snapshot.json</span>
+    <span>源：tools/project_snapshot.json + data/*.json</span>
     <span>生成：python tools/build_dashboard.py</span>
-    <span>主仓库私有 · 公开镜像只含状态文档</span>
+    <span>公开镜像 · 不含代码/对局/玩家数据</span>
   </footer>
 </div>
 <script src="data.js"></script>

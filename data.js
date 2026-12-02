@@ -15,88 +15,135 @@ window.DASHBOARD_DATA = {
     "end": "2027-01-17",
     "outcome": "补 8 个缺失名次 + 阵容评分验证"
   },
-  "headline": "W55 找到 BroadcastUserOut 全局限名次；完整局可拿全 8 人，partial 局因客户端提前结束仍缺 8 条。",
-  "ring": {
-    "value": 67,
-    "label": "M2 阵容码"
-  },
-  "health": {
-    "label": "M1 数据层完成 · M2 部分阻塞"
-  },
-  "stats": {
-    "done": 19,
-    "total": 37,
-    "wip": 0,
-    "blocked": 1,
-    "evidence": 100
+  "focus": {
+    "rid": "R3",
+    "requirement": "8 人对战数据库 + 阵容强度",
+    "week": "2026-W55",
+    "milestone": "M2",
+    "task": "COMP-103",
+    "task_title": "8 人阵容强度统计 + 验证",
+    "status": "Blocked",
+    "reason": "3 个 partial 局在我死亡时客户端就结束，survivor 的最终名次没有写进调试日志；完整局能拿到全 8 人。",
+    "next": "打开一局完整回放，解析 FrameSyncReplayData；拿到 8 人名次后再算 top4/win/avg_place。",
+    "progress": 60
   },
   "requirements": [
     {
-      "id": "1",
+      "id": "R1",
       "name": "真实静态数据",
       "progress": 100,
-      "achieved": "100 单位 / 173 装备 / 341 海克斯 / 49 羁绊；审计通过；每日刷新/版本 diff/原子替换/查询 API 已完成。",
-      "tone": "good"
+      "status": "完成",
+      "tone": "good",
+      "milestone": "M1",
+      "cycle": "W51",
+      "now": "100 单位 / 173 装备 / 341 海克斯 / 49 羁绊；审计通过；每日刷新 + API 已通。",
+      "gap": "无当前缺口；后续只做版本维护。"
     },
     {
-      "id": "2",
+      "id": "R2",
       "name": "每局真实对局",
       "progress": 80,
-      "achieved": "采集链路 100% + 名次覆盖 80% + 装备行覆盖约 54%，加权约 80%。5 局 8 人、watcher、match DB/API 已通；缺 8 个 survivor 名次、装备全量、更多样本。",
-      "tone": "amber"
+      "status": "基本可用",
+      "tone": "amber",
+      "milestone": "M1",
+      "cycle": "W52",
+      "now": "5 局 8 人；watcher + match DB/API；名次覆盖 32/40（80%）；装备行覆盖约 54%。",
+      "gap": "8 个 survivor 名次、装备全量、更多实战样本；不是 100%。"
     },
     {
-      "id": "3",
+      "id": "R3",
       "name": "8 人对战数据库 + 阵容强度",
       "progress": 60,
-      "achieved": "5 局 40 条 8 人阵容码；unknown=0；全部带 patch；已知名次 32/40。目标不是每局给 8 人打分，而是按 comp 聚合强度。缺口：8 个 survivor 名次。",
-      "tone": "amber"
+      "status": "Blocked",
+      "tone": "bad",
+      "milestone": "M2",
+      "cycle": "W55",
+      "now": "5 局 40 条 8 人阵容码；unknown=0；全部带 patch；32/40 有最终名次。",
+      "gap": "3 个 partial 局缺 8 个 survivor 名次；完整回放/记录还没接上。"
     },
     {
-      "id": "4",
+      "id": "R4",
       "name": "全库问答",
       "progress": 0,
-      "achieved": "未开始。检索、引用、拒答、评测都未做。",
-      "tone": "gray"
+      "status": "未开始",
+      "tone": "gray",
+      "milestone": "M3",
+      "cycle": "—",
+      "now": "未开始；等 R1/R2/R3 数据稳定。",
+      "gap": "检索、引用、拒答、评测都未做。"
     },
     {
-      "id": "5",
+      "id": "R5",
       "name": "局内决策（第二大脑）",
       "progress": 0,
-      "achieved": "未开始。接口、事件流、边界都未定。",
-      "tone": "gray"
+      "status": "未开始",
+      "tone": "gray",
+      "milestone": "M4",
+      "cycle": "—",
+      "now": "未开始；先定接口与边界。",
+      "gap": "不做自动操作/注入；接口、事件流未定。"
     }
   ],
-  "attention": [
+  "timeline": [
     {
-      "tone": "good",
-      "title": "M0 项目治理已完成",
-      "body": "仓库/看板/STATUS/CI/第一次周复盘都完成；你现在看到的这页就是结果。"
+      "week": "W49",
+      "rid": "R0",
+      "label": "项目治理",
+      "status": "Done"
     },
     {
-      "tone": "warn",
-      "title": "需求 4/5 还是 0",
-      "body": "问答、局内决策没开始；需求 3 已有 40 条 8 人阵容码，但完整强度被 8 个名次卡住。"
+      "week": "W50",
+      "rid": "R2",
+      "label": "全量 watcher",
+      "status": "Done"
     },
     {
-      "tone": "good",
-      "title": "LOG-101 watcher 已通",
-      "body": "6 个可读日期、0 错误；默认 10 分钟轮询 + 30 秒稳定窗口；第二次运行 0 处理，幂等通过；对局仍是 5 局，没有重复。"
+      "week": "W51",
+      "rid": "R1",
+      "label": "每日刷新",
+      "status": "Done"
     },
     {
-      "tone": "good",
-      "title": "W54 40 条阵容码已入库",
-      "body": "5 局 × 8 人；unknown=0；全部带 patch s19-19.19.1；API 可查。"
+      "week": "W52",
+      "rid": "R2",
+      "label": "对局库/API",
+      "status": "Done"
     },
     {
-      "tone": "bad",
-      "title": "W55 被名次卡住",
-      "body": "完整局能从 BroadcastUserOut 拿到 8 人名次；3 个 partial 局在我死亡时客户端就结束，survivor 广播没写进日志。不用血量猜。"
+      "week": "W53",
+      "rid": "R3",
+      "label": "阵容码口径",
+      "status": "Done"
     },
     {
-      "tone": "good",
-      "title": "下一步只有一个",
-      "body": "W56 先解决名次来源：打一局完整到结束，确认是否有全 8 人名次。"
+      "week": "W54",
+      "rid": "R3",
+      "label": "40 条阵容码",
+      "status": "Done"
+    },
+    {
+      "week": "W55",
+      "rid": "R3",
+      "label": "补名次+强度",
+      "status": "Blocked"
+    },
+    {
+      "week": "W56",
+      "rid": "R3",
+      "label": "完整回放",
+      "status": "Next"
+    },
+    {
+      "week": "W57",
+      "rid": "R4",
+      "label": "问答",
+      "status": "Backlog"
+    },
+    {
+      "week": "W58",
+      "rid": "R5",
+      "label": "决策",
+      "status": "Backlog"
     }
   ],
   "milestones": [
@@ -105,59 +152,54 @@ window.DASHBOARD_DATA = {
       "title": "Project OS",
       "target": "2026-12-06",
       "status": "Done",
-      "progress": 100
+      "outcome": "仓库/看板/STATUS/CI/第一次复盘"
     },
     {
       "id": "M1",
       "title": "Data Layer v1",
       "target": "2026-12-13",
       "status": "Done",
-      "progress": 80
+      "outcome": "每日刷新 + 全量对局 watcher + 数据 API"
     },
     {
       "id": "M2",
       "title": "Comp DB v1",
       "target": "2026-12-20",
       "status": "In Progress",
-      "progress": 50
+      "outcome": "8 人对战数据库 + 阵容强度统计 + 验证"
     },
     {
       "id": "M3",
       "title": "Q&A v1",
       "target": "2026-12-27",
       "status": "Backlog",
-      "progress": 0
+      "outcome": "全库问答 + 引用 + 拒答 + 评测"
     },
     {
       "id": "M4",
       "title": "Decision v1",
       "target": "2027-01-10",
       "status": "Backlog",
-      "progress": 0
+      "outcome": "可插拔局内决策接口 + 回放"
     },
     {
       "id": "M5",
       "title": "Product v1",
       "target": "2027-01-24",
       "status": "Backlog",
-      "progress": 0
+      "outcome": "日常入口 + 反馈闭环"
     }
   ],
-  "current": [
-    {
-      "id": "E3",
-      "title": "8 人对战数据库 + 阵容强度",
-      "status": "In Progress",
-      "owner": "lead"
-    },
-    {
-      "id": "COMP-103",
-      "title": "8 人阵容强度统计 + 验证",
-      "status": "Blocked",
-      "owner": "lead"
-    }
-  ],
-  "ready": [],
+  "stats": {
+    "done": 19,
+    "total": 37,
+    "wip": 0,
+    "blocked": 1,
+    "evidence": 100,
+    "rank_known": 32,
+    "rank_total": 40,
+    "equip_coverage": 54
+  },
   "static": [
     {
       "label": "单位",
@@ -185,7 +227,6 @@ window.DASHBOARD_DATA = {
       "when": "11-20 19:06",
       "rank": 3,
       "turns": 31,
-      "items": 607,
       "unit_items": 318,
       "line_coverage": 0.547
     },
@@ -193,7 +234,6 @@ window.DASHBOARD_DATA = {
       "when": "11-23 20:43",
       "rank": 4,
       "turns": 38,
-      "items": 467,
       "unit_items": 264,
       "line_coverage": 0.54
     },
@@ -201,7 +241,6 @@ window.DASHBOARD_DATA = {
       "when": "11-20 20:54",
       "rank": 3,
       "turns": 37,
-      "items": 493,
       "unit_items": 244,
       "line_coverage": 0.493
     },
@@ -209,7 +248,6 @@ window.DASHBOARD_DATA = {
       "when": "11-23 20:02",
       "rank": 1,
       "turns": 38,
-      "items": 576,
       "unit_items": 321,
       "line_coverage": 0.568
     },
@@ -217,7 +255,6 @@ window.DASHBOARD_DATA = {
       "when": "12-01 21:47",
       "rank": 4,
       "turns": 28,
-      "items": 449,
       "unit_items": 254,
       "line_coverage": 0.575
     }
@@ -289,12 +326,5 @@ window.DASHBOARD_DATA = {
       "id": "DEC-006",
       "title": "产品形态/实时边界"
     }
-  ],
-  "audit_ok": true,
-  "expected": {
-    "units": 100,
-    "items": 173,
-    "augments": 341,
-    "traits": 49
-  }
+  ]
 };
