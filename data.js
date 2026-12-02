@@ -254,11 +254,11 @@ window.DASHBOARD_DATA = {
     },
     {
       "id": "R2",
-      "title": "当前日志被游戏独占，采集触发不可靠",
+      "title": "游戏运行中日志被独占；采集只能等关闭/滚动，不能保证即时",
       "level": "高",
-      "prob": "高",
+      "prob": "中",
       "impact": "高",
-      "mitigation": "滚动/关闭后读；watcher 只处理可读文件；不承诺 0 秒"
+      "mitigation": "watcher 只处理可读且稳定的文件；关闭后自动补采；不承诺 0 秒"
     },
     {
       "id": "R3",
