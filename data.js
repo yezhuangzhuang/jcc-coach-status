@@ -10,10 +10,10 @@ window.DASHBOARD_DATA = {
   },
   "stage": "data-layer-v0.1",
   "cycle": {
-    "id": "2026-W49",
+    "id": "2026-W50",
     "start": "2026-12-02",
-    "end": "2026-12-06",
-    "outcome": "项目可观测：仓库 + 看板 + STATUS + CI + 第一次周复盘"
+    "end": "2026-12-13",
+    "outcome": "全量对局 watcher：可读日志自动入库"
   },
   "headline": "M0 已完成；数据层 v0.1 可用；下一步 LOG-101 全量对局 watcher。",
   "ring": {
@@ -24,7 +24,7 @@ window.DASHBOARD_DATA = {
     "label": "M0 完成 · 数据层 v0.1"
   },
   "stats": {
-    "done": 10,
+    "done": 11,
     "total": 36,
     "wip": 0,
     "blocked": 0,
@@ -97,7 +97,7 @@ window.DASHBOARD_DATA = {
       "title": "Data Layer v1",
       "target": "2026-12-13",
       "status": "Backlog",
-      "progress": 33
+      "progress": 44
     },
     {
       "id": "M2",
@@ -130,63 +130,39 @@ window.DASHBOARD_DATA = {
   ],
   "current": [
     {
-      "id": "E0",
-      "title": "项目治理",
+      "id": "E1",
+      "title": "静态数据 v1",
+      "status": "In Progress",
+      "owner": "lead"
+    },
+    {
+      "id": "E2",
+      "title": "对局数据 v1",
+      "status": "In Progress",
+      "owner": "lead"
+    },
+    {
+      "id": "LOG-101",
+      "title": "全量对局 watcher",
       "status": "Done",
       "owner": "lead"
     },
     {
-      "id": "DATA-001",
-      "title": "官方静态库 v0.1",
-      "status": "Done",
+      "id": "DEC-001",
+      "title": "阵容码定义/评分口径",
+      "status": "Backlog",
       "owner": "lead"
     },
     {
-      "id": "DATA-002",
-      "title": "5 局日志解析 v0.1",
-      "status": "Done",
+      "id": "DEC-002",
+      "title": "装备 hero 字段语义",
+      "status": "Backlog",
       "owner": "lead"
     },
     {
-      "id": "DATA-003",
-      "title": "单位装备主表 v0.1",
-      "status": "Done",
-      "owner": "lead"
-    },
-    {
-      "id": "OPS-001",
-      "title": "初始化 git 与私有仓库",
-      "status": "Done",
-      "owner": "lead"
-    },
-    {
-      "id": "OPS-002",
-      "title": "项目文档与 ADR 骨架",
-      "status": "Done",
-      "owner": "lead"
-    },
-    {
-      "id": "OPS-003",
-      "title": "STATUS/BOARD 生成器",
-      "status": "Done",
-      "owner": "lead"
-    },
-    {
-      "id": "OPS-004",
-      "title": "CI 与项目卫生门",
-      "status": "Done",
-      "owner": "lead"
-    },
-    {
-      "id": "OPS-005",
-      "title": "第一次周复盘",
-      "status": "Done",
-      "owner": "lead"
-    },
-    {
-      "id": "OPS-006",
-      "title": "GitHub Issues 与 Milestones 镜像",
-      "status": "Done",
+      "id": "DEC-005",
+      "title": "日志独占的采集触发",
+      "status": "Backlog",
       "owner": "lead"
     }
   ],
@@ -194,12 +170,6 @@ window.DASHBOARD_DATA = {
     {
       "id": "DATA-101",
       "title": "静态库每日刷新 + 版本 diff",
-      "status": "Ready",
-      "owner": "lead"
-    },
-    {
-      "id": "LOG-101",
-      "title": "全量对局 watcher",
       "status": "Ready",
       "owner": "lead"
     }

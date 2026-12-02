@@ -19,10 +19,13 @@
     python static_data/build_static.py
     python static_data/audit.py
     python logparse/extract.py --date 2026_11_20
+    python logparse/watch.py --once
+    python logparse/watch.py
     python logparse/verify.py
     python -m unittest discover -s tests -v
     python tools/project_sync.py --write
     python tools/project_sync.py --check
+    python tools/build_dashboard.py
 
 ## 日志路径
 

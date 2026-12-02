@@ -6,8 +6,8 @@
 
 - 项目：金铲铲陪练
 - 阶段：data-layer-v0.1
-- 当前 cycle：2026-W49（2026-12-02 → 2026-12-06）
-- 本 cycle 唯一结果：项目可观测：仓库 + 看板 + STATUS + CI + 第一次周复盘
+- 当前 cycle：2026-W50（2026-12-02 → 2026-12-13）
+- 本 cycle 唯一结果：全量对局 watcher：可读日志自动入库
 - 仓库：https://github.com/yezhuangzhuang/jcc-coach
 - Issues：https://github.com/yezhuangzhuang/jcc-coach/issues
 - 公开镜像：https://github.com/yezhuangzhuang/jcc-coach-status
@@ -18,27 +18,23 @@
 
 | 指标 | 值 |
 |---|---:|
-| Done / 总工作项 | 10 / 36 |
-| Done 证据覆盖 | 10/10 (100%) |
+| Done / 总工作项 | 11 / 36 |
+| Done 证据覆盖 | 11/11 (100%) |
 | In Progress（含 Epic） | 2 |
 | Blocked | 0 |
-| Ready | 2 |
+| Ready | 1 |
 | WIP 上限 | 2 |
 
 ## 当前 cycle
 
 | ID | 工作项 | 状态 | 类型 | Owner |
 |---|---|---|---|---|
-| E0 | 项目治理 | Done | Epic | lead |
-| DATA-001 | 官方静态库 v0.1 | Done | Task | lead |
-| DATA-002 | 5 局日志解析 v0.1 | Done | Task | lead |
-| DATA-003 | 单位装备主表 v0.1 | Done | Task | lead |
-| OPS-001 | 初始化 git 与私有仓库 | Done | Task | lead |
-| OPS-002 | 项目文档与 ADR 骨架 | Done | Task | lead |
-| OPS-003 | STATUS/BOARD 生成器 | Done | Task | lead |
-| OPS-004 | CI 与项目卫生门 | Done | Task | lead |
-| OPS-005 | 第一次周复盘 | Done | Task | lead |
-| OPS-006 | GitHub Issues 与 Milestones 镜像 | Done | Task | lead |
+| E1 | 静态数据 v1 | In Progress | Epic | lead |
+| E2 | 对局数据 v1 | In Progress | Epic | lead |
+| LOG-101 | 全量对局 watcher | Done | Task | lead |
+| DEC-001 | 阵容码定义/评分口径 | Backlog | Decision | lead |
+| DEC-002 | 装备 hero 字段语义 | Backlog | Decision | lead |
+| DEC-005 | 日志独占的采集触发 | Backlog | Decision | lead |
 
 ## 进行中
 
@@ -52,14 +48,13 @@
 ## 下一步 Ready
 
 - DATA-101 静态库每日刷新 + 版本 diff（M，验收：每日 06:00 抓取；版本不变只记 checked；变化 build 到 .new 且 audit 通过才替换）
-- LOG-101 全量对局 watcher（L，验收：检测可读日志滚动/关闭；解析后写 matches；不读被独占文件）
 
 ## 里程碑
 
 | ID | 里程碑 | 结果 | 目标 | 状态 | 进度 |
 |---|---|---|---|---|---:|
 | M0 | Project OS | 仓库/看板/STATUS/CI/第一次复盘 | 2026-12-06 | Done | 100% |
-| M1 | Data Layer v1 | 每日刷新 + 全量对局 watcher + 数据 API | 2026-12-13 | Backlog | 33% |
+| M1 | Data Layer v1 | 每日刷新 + 全量对局 watcher + 数据 API | 2026-12-13 | Backlog | 44% |
 | M2 | Comp DB v1 | 8 人阵容码 + 实时评分 + 验证 | 2026-12-20 | Backlog | 0% |
 | M3 | Q&A v1 | 全库问答 + 引用 + 拒答 + 评测 | 2026-12-27 | Backlog | 0% |
 | M4 | Decision v1 | 可插拔局内决策接口 + 回放 | 2027-01-10 | Backlog | 0% |

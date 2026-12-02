@@ -30,12 +30,11 @@
 | DEC-005 | 日志独占的采集触发 | Decision | Log | M1 | lead | 滚动/关闭/其他触发方式的可行性与限制 |
 | DEC-006 | 产品形态/实时边界 | Decision | UI | M5 | lead | 网页/桌面/overlay 取舍；明确不做实时操作 |
 
-## Ready（2）
+## Ready（1）
 
 | ID | 工作项 | 类型 | Area | Milestone | Owner | 验收/证据 |
 |---|---|---|---|---|---|---|
 | DATA-101 | 静态库每日刷新 + 版本 diff | Task | Static | M1 | lead | 每日 06:00 抓取；版本不变只记 checked；变化 build 到 .new 且 audit 通过才替换 |
-| LOG-101 | 全量对局 watcher | Task | Log | M1 | lead | 检测可读日志滚动/关闭；解析后写 matches；不读被独占文件 |
 
 ## In Progress（2）
 
@@ -52,7 +51,7 @@
 
 （无）
 
-## Done（10）
+## Done（11）
 
 | ID | 工作项 | 类型 | Area | Milestone | Owner | 验收/证据 |
 |---|---|---|---|---|---|---|
@@ -66,3 +65,4 @@
 | OPS-004 | CI 与项目卫生门 | Task | Governance | M0 | lead | tools/ci_local.py; ADR-0004 |
 | OPS-005 | 第一次周复盘 | Task | Governance | M0 | lead | docs/project/WEEKLY/2026-W49.md |
 | OPS-006 | GitHub Issues 与 Milestones 镜像 | Task | Governance | M0 | lead | https://github.com/yezhuangzhuang/jcc-coach/issues; tools/issue_map.json |
+| LOG-101 | 全量对局 watcher | Task | Log | M1 | lead | logparse/watch.py; data/watch_report.json; docs/acceptance/log-101-2026-12-02.md; tests/test_watcher.py |

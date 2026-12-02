@@ -20,30 +20,25 @@ ul{padding-left:20px} li{margin:4px 0}
 <div class='muted'>本地镜像 · 源：tools/project_snapshot.json · 更新时间：2026-12-02</div>
 <div class='note'>github.com 网页在当前网络不可达（api.github.com 可达）；这是本地状态镜像。GitHub 仓库和 Issues 仍然存在，网络恢复后可在网页打开。</div>
 <div class='cards'>
-<div class='card'><span class='muted'>Done</span><b>10/36</b></div>
-<div class='card'><span class='muted'>证据覆盖</span><b>10/10</b></div>
+<div class='card'><span class='muted'>Done</span><b>11/36</b></div>
+<div class='card'><span class='muted'>证据覆盖</span><b>11/11</b></div>
 <div class='card'><span class='muted'>In Progress</span><b>2</b></div>
 <div class='card'><span class='muted'>Blocked</span><b>0</b></div>
-<div class='card'><span class='muted'>Ready</span><b>2</b></div>
+<div class='card'><span class='muted'>Ready</span><b>1</b></div>
 </div>
 <h2>当前 cycle</h2>
-<p><b>2026-W49</b>（2026-12-02 → 2026-12-06）<br>项目可观测：仓库 + 看板 + STATUS + CI + 第一次周复盘</p>
+<p><b>2026-W50</b>（2026-12-02 → 2026-12-13）<br>全量对局 watcher：可读日志自动入库</p>
 <h2>当前 cycle 工作项</h2>
 <table><tr><th>ID</th><th>工作项</th><th>状态</th><th>类型</th><th>Owner</th></tr>
-<tr><td>E0</td><td>项目治理</td><td><span class='tag done'>Done</span></td><td>Epic</td><td>lead</td></tr>
-<tr><td>DATA-001</td><td>官方静态库 v0.1</td><td><span class='tag done'>Done</span></td><td>Task</td><td>lead</td></tr>
-<tr><td>DATA-002</td><td>5 局日志解析 v0.1</td><td><span class='tag done'>Done</span></td><td>Task</td><td>lead</td></tr>
-<tr><td>DATA-003</td><td>单位装备主表 v0.1</td><td><span class='tag done'>Done</span></td><td>Task</td><td>lead</td></tr>
-<tr><td>OPS-001</td><td>初始化 git 与私有仓库</td><td><span class='tag done'>Done</span></td><td>Task</td><td>lead</td></tr>
-<tr><td>OPS-002</td><td>项目文档与 ADR 骨架</td><td><span class='tag done'>Done</span></td><td>Task</td><td>lead</td></tr>
-<tr><td>OPS-003</td><td>STATUS/BOARD 生成器</td><td><span class='tag done'>Done</span></td><td>Task</td><td>lead</td></tr>
-<tr><td>OPS-004</td><td>CI 与项目卫生门</td><td><span class='tag done'>Done</span></td><td>Task</td><td>lead</td></tr>
-<tr><td>OPS-005</td><td>第一次周复盘</td><td><span class='tag done'>Done</span></td><td>Task</td><td>lead</td></tr>
-<tr><td>OPS-006</td><td>GitHub Issues 与 Milestones 镜像</td><td><span class='tag done'>Done</span></td><td>Task</td><td>lead</td></tr>
+<tr><td>E1</td><td>静态数据 v1</td><td><span class='tag prog'>In Progress</span></td><td>Epic</td><td>lead</td></tr>
+<tr><td>E2</td><td>对局数据 v1</td><td><span class='tag prog'>In Progress</span></td><td>Epic</td><td>lead</td></tr>
+<tr><td>LOG-101</td><td>全量对局 watcher</td><td><span class='tag done'>Done</span></td><td>Task</td><td>lead</td></tr>
+<tr><td>DEC-001</td><td>阵容码定义/评分口径</td><td><span class='tag '>Backlog</span></td><td>Decision</td><td>lead</td></tr>
+<tr><td>DEC-002</td><td>装备 hero 字段语义</td><td><span class='tag '>Backlog</span></td><td>Decision</td><td>lead</td></tr>
+<tr><td>DEC-005</td><td>日志独占的采集触发</td><td><span class='tag '>Backlog</span></td><td>Decision</td><td>lead</td></tr>
 </table>
 <h2>下一步 Ready</h2><ul>
 <li><b>DATA-101</b> 静态库每日刷新 + 版本 diff — 每日 06:00 抓取；版本不变只记 checked；变化 build 到 .new 且 audit 通过才替换（M）</li>
-<li><b>LOG-101</b> 全量对局 watcher — 检测可读日志滚动/关闭；解析后写 matches；不读被独占文件（L）</li>
 </ul>
 <h2>里程碑</h2><table><tr><th>ID</th><th>里程碑</th><th>结果</th><th>目标</th><th>状态</th></tr>
 <tr><td>M0</td><td>Project OS</td><td>仓库/看板/STATUS/CI/第一次复盘</td><td>2026-12-06</td><td>Done</td></tr>
@@ -71,10 +66,9 @@ ul{padding-left:20px} li{margin:4px 0}
 </table>
 <h3>Blocked（0）</h3>
 <p class='muted'>无</p>
-<h3>Ready（2）</h3>
+<h3>Ready（1）</h3>
 <table><tr><th>ID</th><th>工作项</th><th>类型</th><th>Area</th><th>Milestone</th><th>Evidence/验收</th></tr>
 <tr><td>DATA-101</td><td>静态库每日刷新 + 版本 diff</td><td>Task</td><td>Static</td><td>M1</td><td>每日 06:00 抓取；版本不变只记 checked；变化 build 到 .new 且 audit 通过才替换</td></tr>
-<tr><td>LOG-101</td><td>全量对局 watcher</td><td>Task</td><td>Log</td><td>M1</td><td>检测可读日志滚动/关闭；解析后写 matches；不读被独占文件</td></tr>
 </table>
 <h3>Backlog（22）</h3>
 <table><tr><th>ID</th><th>工作项</th><th>类型</th><th>Area</th><th>Milestone</th><th>Evidence/验收</th></tr>
@@ -103,7 +97,7 @@ ul{padding-left:20px} li{margin:4px 0}
 </table>
 <h3>Review（0）</h3>
 <p class='muted'>无</p>
-<h3>Done（10）</h3>
+<h3>Done（11）</h3>
 <table><tr><th>ID</th><th>工作项</th><th>类型</th><th>Area</th><th>Milestone</th><th>Evidence/验收</th></tr>
 <tr><td>E0</td><td>项目治理</td><td>Epic</td><td>Governance</td><td>M0</td><td>STATUS.md; docs/project/BOARD.md; https://github.com/yezhuangzhuang/jcc-coach/issues</td></tr>
 <tr><td>DATA-001</td><td>官方静态库 v0.1</td><td>Task</td><td>Static</td><td>M1</td><td>data/static_audit.json; docs/acceptance/data-layer-2026-12-02.md</td></tr>
@@ -115,6 +109,7 @@ ul{padding-left:20px} li{margin:4px 0}
 <tr><td>OPS-004</td><td>CI 与项目卫生门</td><td>Task</td><td>Governance</td><td>M0</td><td>tools/ci_local.py; ADR-0004</td></tr>
 <tr><td>OPS-005</td><td>第一次周复盘</td><td>Task</td><td>Governance</td><td>M0</td><td>docs/project/WEEKLY/2026-W49.md</td></tr>
 <tr><td>OPS-006</td><td>GitHub Issues 与 Milestones 镜像</td><td>Task</td><td>Governance</td><td>M0</td><td>https://github.com/yezhuangzhuang/jcc-coach/issues; tools/issue_map.json</td></tr>
+<tr><td>LOG-101</td><td>全量对局 watcher</td><td>Task</td><td>Log</td><td>M1</td><td>logparse/watch.py; data/watch_report.json; docs/acceptance/log-101-2026-12-02.md; tests/test_watcher.py</td></tr>
 </table>
 <h2>本地文档</h2><ul>
 <li><a href='docs/project/HOW-TO-READ.md'>阅读指南</a></li>
