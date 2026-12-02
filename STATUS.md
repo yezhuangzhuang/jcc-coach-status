@@ -11,6 +11,7 @@
 - 仓库：https://github.com/yezhuangzhuang/jcc-coach
 - Issues：https://github.com/yezhuangzhuang/jcc-coach/issues
 - 公开镜像：https://github.com/yezhuangzhuang/jcc-coach-status
+- 公开驾驶舱：https://yezhuangzhuang.github.io/jcc-coach-status/
 - 更新时间：2026-12-02
 
 ## 指标

@@ -2,6 +2,7 @@
 
 这个仓库只放**项目状态文档**，方便不登录也能看进度；不放代码、对局、玩家 UIN/名字。
 
+- 驾驶舱（推荐）：https://yezhuangzhuang.github.io/jcc-coach-status/
 - 状态页：STATUS.md
 - 本地看板：docs/project/BOARD.md
 - 阅读指南：docs/project/HOW-TO-READ.md

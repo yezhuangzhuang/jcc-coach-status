@@ -2,7 +2,7 @@
 
 ## 先看 60 秒
 
-打开公开镜像 [STATUS.md](https://github.com/yezhuangzhuang/jcc-coach-status/blob/main/STATUS.md)，从上往下看 5 块。主仓库是私有的，未登录会 404；公开镜像只含状态文档，不含代码/对局/玩家数据。
+直接打开公开驾驶舱：https://yezhuangzhuang.github.io/jcc-coach-status/ 。这是最直观的入口，不用登录。也可以打开公开镜像 STATUS.md，从上往下看 5 块。主仓库是私有的，未登录会 404；公开镜像只含状态文档，不含代码/对局/玩家数据。
 
 1. 现在：项目阶段、当前 cycle、本 cycle 唯一结果。
 2. 指标：Done / 总工作项、Done 证据覆盖、In Progress、Blocked、Ready。
