@@ -1,0 +1,126 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>金铲铲陪练 · 项目状态</title><style>
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei',sans-serif;margin:0;background:#f6f8fa;color:#1f2328}
+main{max-width:1100px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:30px;margin:0 0 6px} h2{font-size:19px;margin:28px 0 10px;border-bottom:1px solid #d0d7de;padding-bottom:6px}
+.muted{color:#656d76;font-size:13px} a{color:#0969da;text-decoration:none} a:hover{text-decoration:underline}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.card{background:#fff;border:1px solid #d0d7de;border-radius:10px;padding:14px}
+.card b{display:block;font-size:26px;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #d0d7de;border-radius:8px;overflow:hidden;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #eaeef2;vertical-align:top}
+th{background:#f6f8fa;font-weight:600} tr:last-child td{border-bottom:0}
+.tag{display:inline-block;padding:1px 7px;border-radius:999px;background:#eaeef2;font-size:12px}
+.done{background:#dafbe1}.prog{background:#fff8c5}.blocked{background:#ffebe9}.ready{background:#ddf4ff}
+.note{background:#fff8c5;border:1px solid #d4a72c;border-radius:8px;padding:12px;margin:16px 0;font-size:14px}
+ul{padding-left:20px} li{margin:4px 0}
+</style></head><body><main>
+<h1>金铲铲陪练 · 项目状态</h1>
+<div class='muted'>本地镜像 · 源：tools/project_snapshot.json · 更新时间：2026-12-02</div>
+<div class='note'>github.com 网页在当前网络不可达（api.github.com 可达）；这是本地状态镜像。GitHub 仓库和 Issues 仍然存在，网络恢复后可在网页打开。</div>
+<div class='cards'>
+<div class='card'><span class='muted'>Done</span><b>10/36</b></div>
+<div class='card'><span class='muted'>证据覆盖</span><b>10/10</b></div>
+<div class='card'><span class='muted'>In Progress</span><b>2</b></div>
+<div class='card'><span class='muted'>Blocked</span><b>0</b></div>
+<div class='card'><span class='muted'>Ready</span><b>2</b></div>
+</div>
+<h2>当前 cycle</h2>
+<p><b>2026-W49</b>（2026-12-02 → 2026-12-06）<br>项目可观测：仓库 + 看板 + STATUS + CI + 第一次周复盘</p>
+<h2>当前 cycle 工作项</h2>
+<table><tr><th>ID</th><th>工作项</th><th>状态</th><th>类型</th><th>Owner</th></tr>
+<tr><td>E0</td><td>项目治理</td><td><span class='tag done'>Done</span></td><td>Epic</td><td>lead</td></tr>
+<tr><td>DATA-001</td><td>官方静态库 v0.1</td><td><span class='tag done'>Done</span></td><td>Task</td><td>lead</td></tr>
+<tr><td>DATA-002</td><td>5 局日志解析 v0.1</td><td><span class='tag done'>Done</span></td><td>Task</td><td>lead</td></tr>
+<tr><td>DATA-003</td><td>单位装备主表 v0.1</td><td><span class='tag done'>Done</span></td><td>Task</td><td>lead</td></tr>
+<tr><td>OPS-001</td><td>初始化 git 与私有仓库</td><td><span class='tag done'>Done</span></td><td>Task</td><td>lead</td></tr>
+<tr><td>OPS-002</td><td>项目文档与 ADR 骨架</td><td><span class='tag done'>Done</span></td><td>Task</td><td>lead</td></tr>
+<tr><td>OPS-003</td><td>STATUS/BOARD 生成器</td><td><span class='tag done'>Done</span></td><td>Task</td><td>lead</td></tr>
+<tr><td>OPS-004</td><td>CI 与项目卫生门</td><td><span class='tag done'>Done</span></td><td>Task</td><td>lead</td></tr>
+<tr><td>OPS-005</td><td>第一次周复盘</td><td><span class='tag done'>Done</span></td><td>Task</td><td>lead</td></tr>
+<tr><td>OPS-006</td><td>GitHub Issues 与 Milestones 镜像</td><td><span class='tag done'>Done</span></td><td>Task</td><td>lead</td></tr>
+</table>
+<h2>下一步 Ready</h2><ul>
+<li><b>DATA-101</b> 静态库每日刷新 + 版本 diff — 每日 06:00 抓取；版本不变只记 checked；变化 build 到 .new 且 audit 通过才替换（M）</li>
+<li><b>LOG-101</b> 全量对局 watcher — 检测可读日志滚动/关闭；解析后写 matches；不读被独占文件（L）</li>
+</ul>
+<h2>里程碑</h2><table><tr><th>ID</th><th>里程碑</th><th>结果</th><th>目标</th><th>状态</th></tr>
+<tr><td>M0</td><td>Project OS</td><td>仓库/看板/STATUS/CI/第一次复盘</td><td>2026-12-06</td><td>Done</td></tr>
+<tr><td>M1</td><td>Data Layer v1</td><td>每日刷新 + 全量对局 watcher + 数据 API</td><td>2026-12-13</td><td>Backlog</td></tr>
+<tr><td>M2</td><td>Comp DB v1</td><td>8 人阵容码 + 实时评分 + 验证</td><td>2026-12-20</td><td>Backlog</td></tr>
+<tr><td>M3</td><td>Q&amp;A v1</td><td>全库问答 + 引用 + 拒答 + 评测</td><td>2026-12-27</td><td>Backlog</td></tr>
+<tr><td>M4</td><td>Decision v1</td><td>可插拔局内决策接口 + 回放</td><td>2027-01-10</td><td>Backlog</td></tr>
+<tr><td>M5</td><td>Product v1</td><td>日常入口 + 反馈闭环</td><td>2027-01-24</td><td>Backlog</td></tr>
+</table>
+<h2>决策队列</h2><ul>
+<li><b>COMP-101</b> 定义阵容码与评分口径（Backlog）</li>
+<li><b>DEC-102</b> 决策边界与安全（Backlog）</li>
+<li><b>DEC-001</b> 阵容码定义/评分口径（Backlog）</li>
+<li><b>DEC-002</b> 装备 hero 字段语义（Backlog）</li>
+<li><b>DEC-003</b> 问答模型/范围/拒答（Backlog）</li>
+<li><b>DEC-004</b> 局内决策接口/是否自动操作（Backlog）</li>
+<li><b>DEC-005</b> 日志独占的采集触发（Backlog）</li>
+<li><b>DEC-006</b> 产品形态/实时边界（Backlog）</li>
+</ul>
+<h2>全部工作项</h2>
+<h3>In Progress（2）</h3>
+<table><tr><th>ID</th><th>工作项</th><th>类型</th><th>Area</th><th>Milestone</th><th>Evidence/验收</th></tr>
+<tr><td>E1</td><td>静态数据 v1</td><td>Epic</td><td>Static</td><td>M1</td><td>每日刷新、版本 diff、覆盖审计、查询 API</td></tr>
+<tr><td>E2</td><td>对局数据 v1</td><td>Epic</td><td>Log</td><td>M1</td><td>常驻 watcher、全量对局、规范 schema、装备置信度、API</td></tr>
+</table>
+<h3>Blocked（0）</h3>
+<p class='muted'>无</p>
+<h3>Ready（2）</h3>
+<table><tr><th>ID</th><th>工作项</th><th>类型</th><th>Area</th><th>Milestone</th><th>Evidence/验收</th></tr>
+<tr><td>DATA-101</td><td>静态库每日刷新 + 版本 diff</td><td>Task</td><td>Static</td><td>M1</td><td>每日 06:00 抓取；版本不变只记 checked；变化 build 到 .new 且 audit 通过才替换</td></tr>
+<tr><td>LOG-101</td><td>全量对局 watcher</td><td>Task</td><td>Log</td><td>M1</td><td>检测可读日志滚动/关闭；解析后写 matches；不读被独占文件</td></tr>
+</table>
+<h3>Backlog（22）</h3>
+<table><tr><th>ID</th><th>工作项</th><th>类型</th><th>Area</th><th>Milestone</th><th>Evidence/验收</th></tr>
+<tr><td>E3</td><td>阵容码库 v1</td><td>Epic</td><td>Comp</td><td>M2</td><td>8 人阵容码 + 实时评分 + 验证</td></tr>
+<tr><td>E4</td><td>数据库问答 v1</td><td>Epic</td><td>QA</td><td>M3</td><td>全库问答 + 引用 + 拒答 + 评测</td></tr>
+<tr><td>E5</td><td>局内决策 v1</td><td>Epic</td><td>Decision</td><td>M4</td><td>可插拔接口 + 事件流 + 回放</td></tr>
+<tr><td>E6</td><td>产品化 v1</td><td>Epic</td><td>UI</td><td>M5</td><td>日常入口 + 反馈闭环</td></tr>
+<tr><td>LOG-102</td><td>规范化对局 schema + API</td><td>Task</td><td>Log</td><td>M1</td><td>统一 matches 表/JSON schema；查询 API 返回 8 人/回合/装备</td></tr>
+<tr><td>DATA-102</td><td>静态数据查询 API</td><td>Task</td><td>Static</td><td>M1</td><td>单位/装备/海克斯/羁绊/奖励可查；返回 source/version</td></tr>
+<tr><td>COMP-101</td><td>定义阵容码与评分口径</td><td>Decision</td><td>Comp</td><td>M2</td><td>写清 comp_code 定义、8 人比较、评分公式、置信度</td></tr>
+<tr><td>COMP-102</td><td>从 5 局提取 8 人阵容码</td><td>Task</td><td>Comp</td><td>M2</td><td>每局 8 人 comp_code + board/items 证据</td></tr>
+<tr><td>COMP-103</td><td>实时评分与验证</td><td>Task</td><td>Comp</td><td>M2</td><td>评分可复算；与人工判断抽样一致/差异有解释</td></tr>
+<tr><td>QA-101</td><td>全库检索层</td><td>Task</td><td>QA</td><td>M3</td><td>问题能检索到单位/装备/海克斯/羁绊/对局</td></tr>
+<tr><td>QA-102</td><td>引用与拒答</td><td>Task</td><td>QA</td><td>M3</td><td>每个答案带 source/version；无依据明确拒答</td></tr>
+<tr><td>QA-103</td><td>问答评测集</td><td>Task</td><td>QA</td><td>M3</td><td>50 题含事实/边界/拒答；报告准确率与错误类型</td></tr>
+<tr><td>DEC-101</td><td>决策引擎接口与回放</td><td>Task</td><td>Decision</td><td>M4</td><td>插件接口、输入事件、输出建议；回放一局</td></tr>
+<tr><td>DEC-102</td><td>决策边界与安全</td><td>Decision</td><td>Decision</td><td>M4</td><td>明确不自动操作/不注入；建议可解释</td></tr>
+<tr><td>PROD-101</td><td>日常入口与看板</td><td>Task</td><td>UI</td><td>M5</td><td>一页打开：今日对局/训练点/数据状态</td></tr>
+<tr><td>PROD-102</td><td>反馈闭环</td><td>Task</td><td>UI</td><td>M5</td><td>用户标记有用/无用；进入下周 cycle</td></tr>
+<tr><td>DEC-001</td><td>阵容码定义/评分口径</td><td>Decision</td><td>Comp</td><td>M2</td><td>ADR 写清定义、比较、公式、置信度</td></tr>
+<tr><td>DEC-002</td><td>装备 hero 字段语义</td><td>Decision</td><td>Log</td><td>M1</td><td>用 5 局+人工抽样判定实际/候选；更新置信度</td></tr>
+<tr><td>DEC-003</td><td>问答模型/范围/拒答</td><td>Decision</td><td>QA</td><td>M3</td><td>写清模型、检索范围、引用格式、拒答标准</td></tr>
+<tr><td>DEC-004</td><td>局内决策接口/是否自动操作</td><td>Decision</td><td>Decision</td><td>M4</td><td>接口草案、允许/禁止动作、失败模式</td></tr>
+<tr><td>DEC-005</td><td>日志独占的采集触发</td><td>Decision</td><td>Log</td><td>M1</td><td>滚动/关闭/其他触发方式的可行性与限制</td></tr>
+<tr><td>DEC-006</td><td>产品形态/实时边界</td><td>Decision</td><td>UI</td><td>M5</td><td>网页/桌面/overlay 取舍；明确不做实时操作</td></tr>
+</table>
+<h3>Review（0）</h3>
+<p class='muted'>无</p>
+<h3>Done（10）</h3>
+<table><tr><th>ID</th><th>工作项</th><th>类型</th><th>Area</th><th>Milestone</th><th>Evidence/验收</th></tr>
+<tr><td>E0</td><td>项目治理</td><td>Epic</td><td>Governance</td><td>M0</td><td>STATUS.md; docs/project/BOARD.md; https://github.com/yezhuangzhuang/jcc-coach/issues</td></tr>
+<tr><td>DATA-001</td><td>官方静态库 v0.1</td><td>Task</td><td>Static</td><td>M1</td><td>data/static_audit.json; docs/acceptance/data-layer-2026-12-02.md</td></tr>
+<tr><td>DATA-002</td><td>5 局日志解析 v0.1</td><td>Task</td><td>Log</td><td>M1</td><td>data/matches/verify.json; docs/acceptance/data-layer-2026-12-02.md</td></tr>
+<tr><td>DATA-003</td><td>单位装备主表 v0.1</td><td>Task</td><td>Log</td><td>M1</td><td>data/matches/verify.json</td></tr>
+<tr><td>OPS-001</td><td>初始化 git 与私有仓库</td><td>Task</td><td>Governance</td><td>M0</td><td>https://github.com/yezhuangzhuang/jcc-coach; ADR-0005</td></tr>
+<tr><td>OPS-002</td><td>项目文档与 ADR 骨架</td><td>Task</td><td>Governance</td><td>M0</td><td>docs/project/</td></tr>
+<tr><td>OPS-003</td><td>STATUS/BOARD 生成器</td><td>Task</td><td>Governance</td><td>M0</td><td>tools/project_sync.py; STATUS.md; docs/project/BOARD.md</td></tr>
+<tr><td>OPS-004</td><td>CI 与项目卫生门</td><td>Task</td><td>Governance</td><td>M0</td><td>tools/ci_local.py; ADR-0004</td></tr>
+<tr><td>OPS-005</td><td>第一次周复盘</td><td>Task</td><td>Governance</td><td>M0</td><td>docs/project/WEEKLY/2026-W49.md</td></tr>
+<tr><td>OPS-006</td><td>GitHub Issues 与 Milestones 镜像</td><td>Task</td><td>Governance</td><td>M0</td><td>https://github.com/yezhuangzhuang/jcc-coach/issues; tools/issue_map.json</td></tr>
+</table>
+<h2>本地文档</h2><ul>
+<li><a href='docs/project/HOW-TO-READ.md'>阅读指南</a></li>
+<li><a href='docs/project/BOARD.md'>看板</a></li>
+<li><a href='docs/project/ROADMAP.md'>路线图</a></li>
+<li><a href='docs/project/RISKS.md'>风险</a></li>
+<li><a href='docs/project/WEEKLY/2026-W49.md'>周复盘</a></li>
+</ul>
+</main></body></html>
