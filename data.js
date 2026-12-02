@@ -151,39 +151,9 @@ window.DASHBOARD_DATA = {
       "owner": "lead"
     },
     {
-      "id": "E4",
-      "title": "数据库问答 v1",
-      "status": "Backlog",
-      "owner": "lead"
-    },
-    {
       "id": "COMP-102",
       "title": "从 5 局提取 8 人阵容码",
       "status": "Done",
-      "owner": "lead"
-    },
-    {
-      "id": "QA-101",
-      "title": "全库检索层",
-      "status": "Backlog",
-      "owner": "lead"
-    },
-    {
-      "id": "QA-102",
-      "title": "引用与拒答",
-      "status": "Backlog",
-      "owner": "lead"
-    },
-    {
-      "id": "QA-103",
-      "title": "问答评测集",
-      "status": "Backlog",
-      "owner": "lead"
-    },
-    {
-      "id": "DEC-003",
-      "title": "问答模型/范围/拒答",
-      "status": "Backlog",
       "owner": "lead"
     }
   ],

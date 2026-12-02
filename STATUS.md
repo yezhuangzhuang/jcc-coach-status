@@ -30,12 +30,7 @@
 | ID | 工作项 | 状态 | 类型 | Owner |
 |---|---|---|---|---|
 | E3 | 阵容码库 v1 | In Progress | Epic | lead |
-| E4 | 数据库问答 v1 | Backlog | Epic | lead |
 | COMP-102 | 从 5 局提取 8 人阵容码 | Done | Task | lead |
-| QA-101 | 全库检索层 | Backlog | Task | lead |
-| QA-102 | 引用与拒答 | Backlog | Task | lead |
-| QA-103 | 问答评测集 | Backlog | Task | lead |
-| DEC-003 | 问答模型/范围/拒答 | Backlog | Decision | lead |
 
 ## 进行中
 
