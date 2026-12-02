@@ -1,0 +1,115 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>金铲铲陪练 · 项目驾驶舱</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">JCC</div>
+      <div>
+        <h1>金铲铲陪练</h1>
+        <p>项目驾驶舱 · <span id="stage">data-layer-v0.1</span></p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="health" id="health">项目健康</span>
+      <a class="btn ghost" href="https://github.com/yezhuangzhuang/jcc-coach-status/blob/main/STATUS.md">状态文档</a>
+      <a class="btn" href="https://github.com/yezhuangzhuang/jcc-coach-status/blob/main/STATUS.md" target="_blank" rel="noreferrer">公开页</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow" id="cycle-label">当前 cycle</div>
+        <h2 id="cycle-outcome">项目可观测</h2>
+        <p class="hero-sub" id="hero-sub">M0 Project OS 已完成；数据层 v0.1 可用；下一步进入全量对局 watcher。</p>
+        <div class="hero-actions">
+          <a class="btn" href="#requirements">看五条需求</a>
+          <a class="btn ghost" href="#data">看数据体检</a>
+          <a class="btn ghost" href="https://github.com/yezhuangzhuang/jcc-coach-status/blob/main/docs/project/ROADMAP.md">路线图</a>
+        </div>
+      </div>
+      <div class="ring" id="ring" style="--p:100">
+        <div class="ring-inner">
+          <b id="ring-value">100%</b>
+          <span id="ring-label">M0 治理</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="stat-grid" id="stats"></section>
+
+    <section class="two-col">
+      <div class="panel" id="requirements">
+        <div class="panel-head">
+          <h2>五条需求，现在到哪</h2>
+          <span class="muted">不要被“整体完成”误导，3/4/5 还没开始</span>
+        </div>
+        <div class="req-list" id="req-list"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h2>现在最该知道</h2>
+          <span class="muted">一句话结论</span>
+        </div>
+        <div class="attention" id="attention"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>里程碑</h2>
+        <span class="muted">M0 已完成；M1 是下一个硬仗</span>
+      </div>
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <section class="two-col">
+      <div class="panel">
+        <div class="panel-head"><h2>当前 cycle</h2><span class="muted" id="cycle-meta"></span></div>
+        <div class="task-list" id="current"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>下一步 Ready</h2><span class="muted">按顺序，不并行</span></div>
+        <div class="task-list" id="ready"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="data">
+      <div class="panel-head">
+        <h2>数据体检</h2>
+        <span class="muted">静态库 + 5 局真实日志</span>
+      </div>
+      <div class="data-summary" id="data-summary"></div>
+      <div class="match-grid" id="matches"></div>
+    </section>
+
+    <section class="two-col">
+      <div class="panel">
+        <div class="panel-head"><h2>风险</h2><span class="muted">前 4 条</span></div>
+        <div class="risk-list" id="risks"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>决策队列</h2><span class="muted">还没拍板的，不藏</span></div>
+        <div class="decision-list" id="decisions"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>本地源：tools/project_snapshot.json</span>
+    <span>生成：python tools/build_dashboard.py</span>
+    <span>主仓库私有 · 公开镜像只含状态文档</span>
+  </footer>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
+
