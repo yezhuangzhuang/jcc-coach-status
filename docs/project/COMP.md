@@ -1,15 +1,16 @@
-# 阵容码与 8 人评分口径 v0（COMP-101）
+# 阵容码与 8 人对战数据库口径 v0（COMP-101）
 
-> 状态：已定口径，未写评分代码。
-> 目标：把“这局 8 个人各玩什么、强度如何”变成可复算的数据，而不是感觉。
+> 状态：已定口径，COMP-102 已提取 40 条。
+> 目标修正：需求 3 是“每局收录 8 人阵容码，建个人对战场库”，不是“每局给 8 个人打一个 0–100 分”。
 
-## 1. 为什么不能只用一个字段
+## 0. 先对齐需求
 
-- 只看主羁绊：同一羁绊下可能是完全不同的两套板。
-- 只看主 C：会漏掉坦度/装备/人口。
-- 只看最终名次：等于拿结果反推，不能做局内评分。
+- 每局 = 8 条玩家-对局记录，不只本人。
+- 每行 = 一个玩家的阵容码 + 结果。
+- 对局多了以后，按 comp_key 聚合出“这套阵容在我的对局里的表现”。
+- 不在采集时给每个人拍分；强度是后验统计。
 
-所以拆成三层：
+## 1. 三层 comp 标识
 
 | 层 | 字段 | 用途 |
 |---|---|---|
@@ -23,19 +24,13 @@
     comp_key  = sha1(版本|主羁绊ID|副羁绊ID|核心单位ID|核心五人ID排序)[:12]
     comp_family = 主羁绊 - 核心单位
 
-示例：
-
-    高能流行/舞者-吉格斯
-    6 真伤/2 舞者-卡莎
-    无/无-瑟提
-
 规则：
 
 - 主羁绊：最终棋盘上激活档位最高的羁绊；同档比单位数；再同比 ID。
 - 副羁绊：激活档位第二高、且与主羁绊不同类（race/job 分开）；没有就写“无”。
-- 核心单位：investment = cost*2 + star*2 + item_count*1.5 最高的单位；同分比 cost、star、unit_id。
-- 召唤/乐器：不计入羁绊人数、不计入核心单位；单独留在 board 明细。
-- 纹章/转职：v0 不自动加羁绊；带纹章的玩家 confidence 降一级，COMP-102 再补映射。
+- 核心单位：investment = cost*2 + star*2 + item_count*1.5 最高的单位。
+- 召唤/乐器：不计入羁绊人数、不计入核心单位。
+- 纹章/转职：v0 不自动加羁绊；带纹章降置信度。
 - 不足 5 个可识别单位：comp_code=unknown，confidence=low。
 
 ## 3. 羁绊激活
@@ -43,96 +38,75 @@
 数据来源：jcc_static.db 的 units.trait_api_json / traits / trait_effects。
 
 - 对最终棋盘每个单位取 traits，去重计数。
-- 达到某个 breakpoint 才算激活；tier = 不超过该人数的最高档。
+- 达到 breakpoint 才算激活；tier = 不超过该人数的最高档。
 - 只统计 category=standard/unlock，排除 summon。
-- 主/副羁绊都要带 tier 和人数，存进 inputs_json。
 
-## 4. 8 人评分 v0（相对强度，不是绝对强度）
+## 4. 8 人对战数据库
 
-同一局、同一回合，8 人一起算。
+每局存 8 行：
 
-### 4.1 分量
-
-| 分量 | 定义 | 权重 |
-|---|---|---:|
-| board_pct | 棋盘战力在 8 人中的百分位 | 0.50 |
-| trait_pct | 羁绊战力在 8 人中的百分位 | 0.20 |
-| item_fit | (核心单位装备数 + 主坦装备数) / 6，截断到 1 | 0.15 |
-| econ | 有快照时：level/10*0.6 + min(gold,50)/50*0.4；无快照=0.5 | 0.10 |
-| hp | 当前血量 / 100 | 0.05 |
-
-棋盘战力：
-
-    unit_power = cost * (1 + 0.65*(star-1)) + item_count * 1.2
-    board_power = sum(unit_power)  # 排除 summon
-
-羁绊战力：
-
-    trait_power = sum(tier * 3 + 1 for active traits)
-
-主坦：tank_score = cost*1.5 + star*2 + item_count 最高的单位；与核心相同则取第二。
-
-### 4.2 分数
-
-    score = 100 * (
-      0.50 * board_pct +
-      0.20 * trait_pct +
-      0.15 * item_fit +
-      0.10 * econ +
-      0.05 * hp
+    player_match_comps(
+      patch_id, match_id, chair, uin, name, is_me,
+      rank, rank_status, hp, level,
+      comp_key, comp_code, comp_family,
+      core_unit_id, core_unit_name, confidence,
+      board_json, items_json, hex_json, created_at
     )
 
-分档：
+rank_status：
 
-- 80–100：强
-- 60–79：中上
-- 40–59：中下
-- 0–39：弱
+- ranked：有最终名次
+- survivor_unknown：客户端提前结束，未拿到最终名次
 
-这个分数是“相对这 8 人”的，不是全服强度；不能拿来承诺上分。
+现在 5 局：
 
-## 5. 置信度
+- 40 行
+- unknown=0
+- ranked=32
+- survivor_unknown=8
+- 全部带 patch_id=s19-19.19.1
+
+## 5. 聚合统计（不是每局评分）
+
+    comp_stats(
+      patch_id, comp_key,
+      games, rank_known, unknown_ranks,
+      top4_known, wins_known, avg_place_known,
+      top4_rate_known, win_rate_known,
+      contest_avg, rank_coverage
+    )
+
+规则：
+
+- games：该 comp 出现的玩家-对局行数
+- rank_known：有最终名次的行数
+- top4_known / wins_known：只知道名次的行里统计
+- rank_coverage：rank_known / games
+- 只有 rank_coverage=1 且样本足够时，才可对外说完整 top4/win rate
+- partial 数据只能写“已知名次中的表现”，不能写完整强度
+
+## 6. 置信度
 
 | 等级 | 条件 |
 |---|---|
-| high | 可识别单位 ≥8；核心/主坦装备齐全；有经济快照 |
-| medium | 可识别单位 ≥6；装备或经济缺一项 |
-| low | 单位 <6，或 comp_code=unknown，或带未映射纹章 |
+| high | 可识别单位 ≥8；核心/主坦装备齐全 |
+| medium | 可识别单位 ≥6；装备缺一项 |
+| low | 单位 <6，或 unknown，或带未映射纹章 |
 
-低置信度不进强度结论，只进展示。
+低置信度不进强度结论。
 
-## 6. 数据模型
+## 7. 验收
 
-    comp_codes(
-      comp_key, comp_version, comp_code, comp_family,
-      primary_trait_id, primary_trait_name, primary_tier,
-      secondary_trait_id, secondary_trait_name, secondary_tier,
-      core_unit_id, core_unit_name, core_unit_star,
-      signature_json, created_at
-    )
-
-    player_comp_scores(
-      match_id, turn, chair, comp_key,
-      board_power, trait_power, item_fit, econ, hp,
-      score, band, confidence, inputs_json
-    )
-
-- 一场 8 行/回合；同一 comp_key 可被多局复用。
-- 所有输入进 inputs_json，保证可复算。
-- 不用最终名次做输入。
-
-## 7. 验收（COMP-102/103 用）
-
-- 5 局 × 8 人 = 40 条最终阵容码；unknown ≤ 10%。
-- 同一 comp_key 的 comp_code 必须一致。
-- 评分可复算：同一输入两次结果一致。
-- 与最终名次只做 Spearman 观察，不宣称因果；n=40 只写“相关性待更多样本”。
+- 5 局 × 8 人 = 40 条；unknown ≤10%。
+- 同一 comp_key 的 comp_code 一致。
+- 同一输入两次统计结果一致。
+- partial 局必须标 rank_status，不拿血量猜名次。
 - 人工抽 10 条，检查主/副羁绊、核心单位是否符合直觉。
 
 ## 8. 不做
 
+- 不做每局 8 人 0–100 主观分。
 - 不做“强度榜/上分保证”。
 - 不做全服统计（没有公开数据）。
 - 不做自动操作/实时 overlay。
 - 不把玩家装备栏当作每棋子装备。
-- 不猜纹章对应羁绊；v0 降低置信度。

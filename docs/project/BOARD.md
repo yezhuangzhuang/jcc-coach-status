@@ -32,7 +32,7 @@
 
 | ID | 工作项 | 类型 | Area | Milestone | Owner | 验收/证据 |
 |---|---|---|---|---|---|---|
-| E3 | 阵容码库 v1 | Epic | Comp | M2 | lead | 8 人阵容码 + 实时评分 + 验证 |
+| E3 | 8 人对战数据库 + 阵容强度 | Epic | Comp | M2 | lead | 每局 8 人阵容码入库；按 patch/comp 聚合强度；不做每局 8 人主观分 |
 
 ## Review（0）
 
@@ -42,7 +42,7 @@
 
 | ID | 工作项 | 类型 | Area | Milestone | Owner | 验收/证据 |
 |---|---|---|---|---|---|---|
-| COMP-103 | 实时评分与验证 | Task | Comp | M2 | lead | 评分可复算；与人工判断抽样一致/差异有解释 |
+| COMP-103 | 8 人阵容强度统计 + 验证 | Task | Comp | M2 | lead | 补齐全 8 人名次后算 top4/win/avg_place；partial 只做已知名次统计 |
 
 ## Done（19）
 
@@ -64,6 +64,6 @@
 | LOG-101 | 全量对局 watcher | Task | Log | M1 | lead | logparse/watch.py; data/watch_report.json; docs/acceptance/log-101-2026-12-02.md; tests/test_watcher.py |
 | LOG-102 | 规范化对局 schema + API | Task | Log | M1 | lead | logparse/build_match_db.py; api/server.py; data/jcc_matches.db; docs/project/API.md; docs/acceptance/log-102-2026-12-02.md; tests/test_match_db.py |
 | DATA-102 | 静态数据查询 API | Task | Static | M1 | lead | api/server.py (/api/static/*); docs/project/API.md |
-| COMP-101 | 定义阵容码与评分口径 | Decision | Comp | M2 | lead | docs/project/COMP.md; docs/project/DECISIONS/ADR-0006-comp-code-and-scoring.md |
+| COMP-101 | 定义阵容码与 8 人收录口径 | Decision | Comp | M2 | lead | docs/project/COMP.md; docs/project/DECISIONS/ADR-0006-comp-code-and-scoring.md |
 | COMP-102 | 从 5 局提取 8 人阵容码 | Task | Comp | M2 | lead | comp/build_comps.py; data/jcc_comps.db; docs/project/COMP.md; tests/test_comp.py |
 | DATA-103 | 版本边界与 patch 注册表 | Task | Log | M1 | lead | tools/patch_registry.py; data/patches.json; docs/project/DECISIONS/ADR-0007-patch-boundary.md; tests/test_patch_registry.py |

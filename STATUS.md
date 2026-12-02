@@ -29,16 +29,16 @@
 
 | ID | 工作项 | 状态 | 类型 | Owner |
 |---|---|---|---|---|
-| E3 | 阵容码库 v1 | In Progress | Epic | lead |
-| COMP-103 | 实时评分与验证 | Blocked | Task | lead |
+| E3 | 8 人对战数据库 + 阵容强度 | In Progress | Epic | lead |
+| COMP-103 | 8 人阵容强度统计 + 验证 | Blocked | Task | lead |
 
 ## 进行中
 
-- E3 阵容码库 v1（Comp）
+- E3 8 人对战数据库 + 阵容强度（Comp）
 
 ## 阻塞
 
-- COMP-103 实时评分与验证：原因 3 个 partial 局在我死亡时客户端就结束，survivor 的广播名次没有写进我的日志；完整局能拿到全 8 人。；下次检查 2026-12-06 检查是否有客户端完整到结束的局；或只统计已知名次
+- COMP-103 8 人阵容强度统计 + 验证：原因 3 个 partial 局在我死亡时客户端就结束，survivor 的广播名次没有写进我的日志；完整局能拿到全 8 人。；下次检查 2026-12-06 检查是否有客户端完整到结束的局；或只统计已知名次
 
 ## 下一步 Ready
 
@@ -50,14 +50,14 @@
 |---|---|---|---|---|---:|
 | M0 | Project OS | 仓库/看板/STATUS/CI/第一次复盘 | 2026-12-06 | Done | 100% |
 | M1 | Data Layer v1 | 每日刷新 + 全量对局 watcher + 数据 API | 2026-12-13 | Done | 80% |
-| M2 | Comp DB v1 | 8 人阵容码 + 实时评分 + 验证 | 2026-12-20 | In Progress | 50% |
+| M2 | Comp DB v1 | 8 人对战数据库 + 阵容强度统计 + 验证 | 2026-12-20 | In Progress | 50% |
 | M3 | Q&A v1 | 全库问答 + 引用 + 拒答 + 评测 | 2026-12-27 | Backlog | 0% |
 | M4 | Decision v1 | 可插拔局内决策接口 + 回放 | 2027-01-10 | Backlog | 0% |
 | M5 | Product v1 | 日常入口 + 反馈闭环 | 2027-01-24 | Backlog | 0% |
 
 ## 决策队列
 
-- COMP-101 定义阵容码与评分口径（Done）
+- COMP-101 定义阵容码与 8 人收录口径（Done）
 - DEC-102 决策边界与安全（Backlog）
 - DEC-001 阵容码定义/评分口径（Backlog）
 - DEC-002 装备 hero 字段语义（Backlog）

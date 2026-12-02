@@ -41,15 +41,15 @@ window.DASHBOARD_DATA = {
     {
       "id": "2",
       "name": "每局真实对局",
-      "progress": 90,
-      "achieved": "5 局；8 人；星级/HP/棋盘/装备主表；watcher 10 分钟轮询；match DB + 查询 API 已通。缺口：更多实战样本、装备全量。",
-      "tone": "good"
+      "progress": 80,
+      "achieved": "采集链路 100% + 名次覆盖 80% + 装备行覆盖约 54%，加权约 80%。5 局 8 人、watcher、match DB/API 已通；缺 8 个 survivor 名次、装备全量、更多样本。",
+      "tone": "amber"
     },
     {
       "id": "3",
-      "name": "8 人阵容码 + 实时评分",
+      "name": "8 人对战数据库 + 阵容强度",
       "progress": 60,
-      "achieved": "5 局 40 条 8 人阵容码；unknown=0；全部带 patch；已知名次 32/40。缺口：8 个 survivor 名次无来源，完整强度未算。",
+      "achieved": "5 局 40 条 8 人阵容码；unknown=0；全部带 patch；已知名次 32/40。目标不是每局给 8 人打分，而是按 comp 聚合强度。缺口：8 个 survivor 名次。",
       "tone": "amber"
     },
     {
@@ -75,8 +75,8 @@ window.DASHBOARD_DATA = {
     },
     {
       "tone": "warn",
-      "title": "需求 3/4/5 还是 0",
-      "body": "阵容码、问答、局内决策都没开始；不要被 M0 100% 误导。"
+      "title": "需求 4/5 还是 0",
+      "body": "问答、局内决策没开始；需求 3 已有 40 条 8 人阵容码，但完整强度被 8 个名次卡住。"
     },
     {
       "tone": "good",
@@ -146,13 +146,13 @@ window.DASHBOARD_DATA = {
   "current": [
     {
       "id": "E3",
-      "title": "阵容码库 v1",
+      "title": "8 人对战数据库 + 阵容强度",
       "status": "In Progress",
       "owner": "lead"
     },
     {
       "id": "COMP-103",
-      "title": "实时评分与验证",
+      "title": "8 人阵容强度统计 + 验证",
       "status": "Blocked",
       "owner": "lead"
     }
@@ -259,7 +259,7 @@ window.DASHBOARD_DATA = {
   "decisions": [
     {
       "id": "COMP-101",
-      "title": "定义阵容码与评分口径"
+      "title": "定义阵容码与 8 人收录口径"
     },
     {
       "id": "DEC-102",

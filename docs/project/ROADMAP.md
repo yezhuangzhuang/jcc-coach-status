@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | M0 | Project OS | 仓库/看板/STATUS/CI/第一次复盘 | 2026-12-06 | Done |
 | M1 | Data Layer v1 | 每日刷新 + 全量对局 watcher + 数据 API | 2026-12-13 | Done |
-| M2 | Comp DB v1 | 8 人阵容码 + 实时评分 + 验证 | 2026-12-20 | In Progress |
+| M2 | Comp DB v1 | 8 人对战数据库 + 阵容强度统计 + 验证 | 2026-12-20 | In Progress |
 | M3 | Q&A v1 | 全库问答 + 引用 + 拒答 + 评测 | 2026-12-27 | Backlog |
 | M4 | Decision v1 | 可插拔局内决策接口 + 回放 | 2027-01-10 | Backlog |
 | M5 | Product v1 | 日常入口 + 反馈闭环 | 2027-01-24 | Backlog |
