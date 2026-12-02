@@ -15,7 +15,7 @@ window.DASHBOARD_DATA = {
     "end": "2027-01-17",
     "outcome": "补 8 个缺失名次 + 阵容评分验证"
   },
-  "headline": "W55 被 8 个 survivor 名次卡住：日志没有最终名次，不做猜测；W56 先解决名次来源。",
+  "headline": "W55 找到 BroadcastUserOut 全局限名次；完整局可拿全 8 人，partial 局因客户端提前结束仍缺 8 条。",
   "ring": {
     "value": 67,
     "label": "M2 阵容码"
@@ -91,7 +91,7 @@ window.DASHBOARD_DATA = {
     {
       "tone": "bad",
       "title": "W55 被名次卡住",
-      "body": "survivor 最终名次不在客户端日志里；只有出局名次和本人名次。不用血量猜，所以 COMP-103 Blocked。"
+      "body": "完整局能从 BroadcastUserOut 拿到 8 人名次；3 个 partial 局在我死亡时客户端就结束，survivor 广播没写进日志。不用血量猜。"
     },
     {
       "tone": "good",
