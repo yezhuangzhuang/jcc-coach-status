@@ -5,9 +5,9 @@
 ## 现在
 
 - 项目：金铲铲陪练
-- 阶段：data-layer-v1
-- 当前 cycle：2026-W52（2026-12-02 → 2026-12-27）
-- 本 cycle 唯一结果：规范化对局 schema + 查询 API
+- 阶段：comp-spec-v0
+- 当前 cycle：2026-W53（2026-12-02 → 2027-01-03）
+- 本 cycle 唯一结果：定义阵容码与评分口径
 - 仓库：https://github.com/yezhuangzhuang/jcc-coach
 - Issues：https://github.com/yezhuangzhuang/jcc-coach/issues
 - 公开镜像：https://github.com/yezhuangzhuang/jcc-coach-status
@@ -18,9 +18,9 @@
 
 | 指标 | 值 |
 |---|---:|
-| Done / 总工作项 | 16 / 36 |
-| Done 证据覆盖 | 16/16 (100%) |
-| In Progress（含 Epic） | 0 |
+| Done / 总工作项 | 17 / 36 |
+| Done 证据覆盖 | 17/17 (100%) |
+| In Progress（含 Epic） | 1 |
 | Blocked | 0 |
 | Ready | 1 |
 | WIP 上限 | 2 |
@@ -29,14 +29,15 @@
 
 | ID | 工作项 | 状态 | 类型 | Owner |
 |---|---|---|---|---|
-| E1 | 静态数据 v1 | Done | Epic | lead |
-| E2 | 对局数据 v1 | Done | Epic | lead |
-| LOG-102 | 规范化对局 schema + API | Done | Task | lead |
-| DATA-102 | 静态数据查询 API | Done | Task | lead |
+| E3 | 阵容码库 v1 | In Progress | Epic | lead |
+| COMP-101 | 定义阵容码与评分口径 | Done | Decision | lead |
+| DEC-001 | 阵容码定义/评分口径 | Backlog | Decision | lead |
+| DEC-002 | 装备 hero 字段语义 | Backlog | Decision | lead |
+| DEC-005 | 日志独占的采集触发 | Backlog | Decision | lead |
 
 ## 进行中
 
-（无）
+- E3 阵容码库 v1（Comp）
 
 ## 阻塞
 
@@ -44,7 +45,7 @@
 
 ## 下一步 Ready
 
-- COMP-101 定义阵容码与评分口径（M，验收：写清 comp_code 定义、8 人比较、评分公式、置信度）
+- COMP-102 从 5 局提取 8 人阵容码（M，验收：每局 8 人 comp_code + board/items 证据）
 
 ## 里程碑
 
@@ -52,14 +53,14 @@
 |---|---|---|---|---|---:|
 | M0 | Project OS | 仓库/看板/STATUS/CI/第一次复盘 | 2026-12-06 | Done | 100% |
 | M1 | Data Layer v1 | 每日刷新 + 全量对局 watcher + 数据 API | 2026-12-13 | Done | 78% |
-| M2 | Comp DB v1 | 8 人阵容码 + 实时评分 + 验证 | 2026-12-20 | Backlog | 0% |
+| M2 | Comp DB v1 | 8 人阵容码 + 实时评分 + 验证 | 2026-12-20 | In Progress | 25% |
 | M3 | Q&A v1 | 全库问答 + 引用 + 拒答 + 评测 | 2026-12-27 | Backlog | 0% |
 | M4 | Decision v1 | 可插拔局内决策接口 + 回放 | 2027-01-10 | Backlog | 0% |
 | M5 | Product v1 | 日常入口 + 反馈闭环 | 2027-01-24 | Backlog | 0% |
 
 ## 决策队列
 
-- COMP-101 定义阵容码与评分口径（Ready）
+- COMP-101 定义阵容码与评分口径（Done）
 - DEC-102 决策边界与安全（Backlog）
 - DEC-001 阵容码定义/评分口径（Backlog）
 - DEC-002 装备 hero 字段语义（Backlog）
