@@ -13,8 +13,8 @@
 
 ## 当前 cycle
 
-2026-W50（提前启动）：全量对局 watcher。已完成；报告见 docs/project/WEEKLY/2026-W50.md。
+2026-W51（提前启动）：静态库每日刷新 + 版本 diff。已完成；报告见 docs/project/WEEKLY/2026-W51.md。
 
 ## 下一 cycle
 
-2026-W51：静态库每日刷新 + 版本 diff（DATA-101）。
+2026-W52：规范化对局 schema + 查询 API（LOG-102）。

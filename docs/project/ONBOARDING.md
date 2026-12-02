@@ -18,6 +18,8 @@
     python static_data/fetch_official.py
     python static_data/build_static.py
     python static_data/audit.py
+    python static_data/refresh.py --once
+    python static_data/refresh.py --loop --hour 6
     python logparse/extract.py --date 2026_11_20
     python logparse/watch.py --once
     python logparse/watch.py

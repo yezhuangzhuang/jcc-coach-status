@@ -6,8 +6,8 @@
 
 - 项目：金铲铲陪练
 - 阶段：data-layer-v0.1
-- 当前 cycle：2026-W50（2026-12-02 → 2026-12-13）
-- 本 cycle 唯一结果：全量对局 watcher：可读日志自动入库
+- 当前 cycle：2026-W51（2026-12-02 → 2026-12-20）
+- 本 cycle 唯一结果：静态库每日刷新 + 版本 diff
 - 仓库：https://github.com/yezhuangzhuang/jcc-coach
 - Issues：https://github.com/yezhuangzhuang/jcc-coach/issues
 - 公开镜像：https://github.com/yezhuangzhuang/jcc-coach-status
@@ -18,8 +18,8 @@
 
 | 指标 | 值 |
 |---|---:|
-| Done / 总工作项 | 11 / 36 |
-| Done 证据覆盖 | 11/11 (100%) |
+| Done / 总工作项 | 12 / 36 |
+| Done 证据覆盖 | 12/12 (100%) |
 | In Progress（含 Epic） | 2 |
 | Blocked | 0 |
 | Ready | 1 |
@@ -31,10 +31,11 @@
 |---|---|---|---|---|
 | E1 | 静态数据 v1 | In Progress | Epic | lead |
 | E2 | 对局数据 v1 | In Progress | Epic | lead |
-| LOG-101 | 全量对局 watcher | Done | Task | lead |
-| DEC-001 | 阵容码定义/评分口径 | Backlog | Decision | lead |
-| DEC-002 | 装备 hero 字段语义 | Backlog | Decision | lead |
-| DEC-005 | 日志独占的采集触发 | Backlog | Decision | lead |
+| E3 | 阵容码库 v1 | Backlog | Epic | lead |
+| DATA-101 | 静态库每日刷新 + 版本 diff | Done | Task | lead |
+| COMP-101 | 定义阵容码与评分口径 | Backlog | Decision | lead |
+| COMP-102 | 从 5 局提取 8 人阵容码 | Backlog | Task | lead |
+| DEC-003 | 问答模型/范围/拒答 | Backlog | Decision | lead |
 
 ## 进行中
 
@@ -47,14 +48,14 @@
 
 ## 下一步 Ready
 
-- DATA-101 静态库每日刷新 + 版本 diff（M，验收：每日 06:00 抓取；版本不变只记 checked；变化 build 到 .new 且 audit 通过才替换）
+- LOG-102 规范化对局 schema + API（M，验收：统一 matches 表/JSON schema；查询 API 返回 8 人/回合/装备）
 
 ## 里程碑
 
 | ID | 里程碑 | 结果 | 目标 | 状态 | 进度 |
 |---|---|---|---|---|---:|
 | M0 | Project OS | 仓库/看板/STATUS/CI/第一次复盘 | 2026-12-06 | Done | 100% |
-| M1 | Data Layer v1 | 每日刷新 + 全量对局 watcher + 数据 API | 2026-12-13 | Backlog | 44% |
+| M1 | Data Layer v1 | 每日刷新 + 全量对局 watcher + 数据 API | 2026-12-13 | Backlog | 56% |
 | M2 | Comp DB v1 | 8 人阵容码 + 实时评分 + 验证 | 2026-12-20 | Backlog | 0% |
 | M3 | Q&A v1 | 全库问答 + 引用 + 拒答 + 评测 | 2026-12-27 | Backlog | 0% |
 | M4 | Decision v1 | 可插拔局内决策接口 + 回放 | 2027-01-10 | Backlog | 0% |

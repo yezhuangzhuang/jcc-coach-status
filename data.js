@@ -10,12 +10,12 @@ window.DASHBOARD_DATA = {
   },
   "stage": "data-layer-v0.1",
   "cycle": {
-    "id": "2026-W50",
+    "id": "2026-W51",
     "start": "2026-12-02",
-    "end": "2026-12-13",
-    "outcome": "全量对局 watcher：可读日志自动入库"
+    "end": "2026-12-20",
+    "outcome": "静态库每日刷新 + 版本 diff"
   },
-  "headline": "W50 全量对局 watcher 已完成：6 个可读日期、0 错误、5 局不重复；W51 进入静态库每日刷新。",
+  "headline": "W51 静态库每日刷新已完成：版本不变只审计，变化才重建；W52 进入对局 schema/API。",
   "ring": {
     "value": 100,
     "label": "M0 治理"
@@ -24,7 +24,7 @@ window.DASHBOARD_DATA = {
     "label": "M0 完成 · 数据层 v0.1"
   },
   "stats": {
-    "done": 11,
+    "done": 12,
     "total": 36,
     "wip": 0,
     "blocked": 0,
@@ -34,8 +34,8 @@ window.DASHBOARD_DATA = {
     {
       "id": "1",
       "name": "真实静态数据",
-      "progress": 80,
-      "achieved": "100 单位 / 173 装备 / 341 海克斯 / 49 羁绊；审计通过。缺口：每日刷新、版本 diff、查询 API。",
+      "progress": 90,
+      "achieved": "100 单位 / 173 装备 / 341 海克斯 / 49 羁绊；审计通过；DATA-101 每日刷新/版本 diff/原子替换已完成。缺口：查询 API。",
       "tone": "amber"
     },
     {
@@ -85,8 +85,13 @@ window.DASHBOARD_DATA = {
     },
     {
       "tone": "good",
+      "title": "W51 静态刷新已通",
+      "body": "首次 rebuilt、第二次 checked、--force 重建都通过；audit 全 ok；旧库自动备份；版本不变不重建。"
+    },
+    {
+      "tone": "good",
       "title": "下一步只有一个",
-      "body": "W51 只做 DATA-101 静态库每日刷新 + 版本 diff；watcher 已收尾，不回头加需求。"
+      "body": "W52 只做 LOG-102 规范化对局 schema + 查询 API；静态刷新已收尾，不回头加需求。"
     }
   ],
   "milestones": [
@@ -102,7 +107,7 @@ window.DASHBOARD_DATA = {
       "title": "Data Layer v1",
       "target": "2026-12-13",
       "status": "Backlog",
-      "progress": 44
+      "progress": 56
     },
     {
       "id": "M2",
@@ -147,34 +152,40 @@ window.DASHBOARD_DATA = {
       "owner": "lead"
     },
     {
-      "id": "LOG-101",
-      "title": "全量对局 watcher",
+      "id": "E3",
+      "title": "阵容码库 v1",
+      "status": "Backlog",
+      "owner": "lead"
+    },
+    {
+      "id": "DATA-101",
+      "title": "静态库每日刷新 + 版本 diff",
       "status": "Done",
       "owner": "lead"
     },
     {
-      "id": "DEC-001",
-      "title": "阵容码定义/评分口径",
+      "id": "COMP-101",
+      "title": "定义阵容码与评分口径",
       "status": "Backlog",
       "owner": "lead"
     },
     {
-      "id": "DEC-002",
-      "title": "装备 hero 字段语义",
+      "id": "COMP-102",
+      "title": "从 5 局提取 8 人阵容码",
       "status": "Backlog",
       "owner": "lead"
     },
     {
-      "id": "DEC-005",
-      "title": "日志独占的采集触发",
+      "id": "DEC-003",
+      "title": "问答模型/范围/拒答",
       "status": "Backlog",
       "owner": "lead"
     }
   ],
   "ready": [
     {
-      "id": "DATA-101",
-      "title": "静态库每日刷新 + 版本 diff",
+      "id": "LOG-102",
+      "title": "规范化对局 schema + API",
       "status": "Ready",
       "owner": "lead"
     }

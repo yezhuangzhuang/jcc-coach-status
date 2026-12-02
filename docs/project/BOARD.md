@@ -3,7 +3,7 @@
 > 自动生成，勿手改。源：tools/project_snapshot.json。
 > GitHub Issues/Milestones 是 durable 记录；本文件是可读镜像。
 
-## Backlog（22）
+## Backlog（21）
 
 | ID | 工作项 | 类型 | Area | Milestone | Owner | 验收/证据 |
 |---|---|---|---|---|---|---|
@@ -11,7 +11,6 @@
 | E4 | 数据库问答 v1 | Epic | QA | M3 | lead | 全库问答 + 引用 + 拒答 + 评测 |
 | E5 | 局内决策 v1 | Epic | Decision | M4 | lead | 可插拔接口 + 事件流 + 回放 |
 | E6 | 产品化 v1 | Epic | UI | M5 | lead | 日常入口 + 反馈闭环 |
-| LOG-102 | 规范化对局 schema + API | Task | Log | M1 | lead | 统一 matches 表/JSON schema；查询 API 返回 8 人/回合/装备 |
 | DATA-102 | 静态数据查询 API | Task | Static | M1 | lead | 单位/装备/海克斯/羁绊/奖励可查；返回 source/version |
 | COMP-101 | 定义阵容码与评分口径 | Decision | Comp | M2 | lead | 写清 comp_code 定义、8 人比较、评分公式、置信度 |
 | COMP-102 | 从 5 局提取 8 人阵容码 | Task | Comp | M2 | lead | 每局 8 人 comp_code + board/items 证据 |
@@ -34,7 +33,7 @@
 
 | ID | 工作项 | 类型 | Area | Milestone | Owner | 验收/证据 |
 |---|---|---|---|---|---|---|
-| DATA-101 | 静态库每日刷新 + 版本 diff | Task | Static | M1 | lead | 每日 06:00 抓取；版本不变只记 checked；变化 build 到 .new 且 audit 通过才替换 |
+| LOG-102 | 规范化对局 schema + API | Task | Log | M1 | lead | 统一 matches 表/JSON schema；查询 API 返回 8 人/回合/装备 |
 
 ## In Progress（2）
 
@@ -51,7 +50,7 @@
 
 （无）
 
-## Done（11）
+## Done（12）
 
 | ID | 工作项 | 类型 | Area | Milestone | Owner | 验收/证据 |
 |---|---|---|---|---|---|---|
@@ -65,4 +64,5 @@
 | OPS-004 | CI 与项目卫生门 | Task | Governance | M0 | lead | tools/ci_local.py; ADR-0004 |
 | OPS-005 | 第一次周复盘 | Task | Governance | M0 | lead | docs/project/WEEKLY/2026-W49.md |
 | OPS-006 | GitHub Issues 与 Milestones 镜像 | Task | Governance | M0 | lead | https://github.com/yezhuangzhuang/jcc-coach/issues; tools/issue_map.json |
+| DATA-101 | 静态库每日刷新 + 版本 diff | Task | Static | M1 | lead | static_data/refresh.py; data/refresh_report.json; data/static_active.json; docs/acceptance/data-101-2026-12-02.md; tests/test_refresh.py |
 | LOG-101 | 全量对局 watcher | Task | Log | M1 | lead | logparse/watch.py; data/watch_report.json; docs/acceptance/log-101-2026-12-02.md; tests/test_watcher.py |
