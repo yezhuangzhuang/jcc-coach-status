@@ -63,5 +63,5 @@
 | OPS-006 | GitHub Issues 与 Milestones 镜像 | Task | Governance | M0 | lead | https://github.com/yezhuangzhuang/jcc-coach/issues; tools/issue_map.json |
 | DATA-101 | 静态库每日刷新 + 版本 diff | Task | Static | M1 | lead | static_data/refresh.py; data/refresh_report.json; data/static_active.json; docs/acceptance/data-101-2026-12-02.md; tests/test_refresh.py |
 | LOG-101 | 全量对局 watcher | Task | Log | M1 | lead | logparse/watch.py; data/watch_report.json; docs/acceptance/log-101-2026-12-02.md; tests/test_watcher.py |
-| LOG-102 | 规范化对局 schema + API | Task | Log | M1 | lead | logparse/build_match_db.py; api/server.py; data/jcc_matches.db; docs/project/API.md; tests/test_match_db.py |
+| LOG-102 | 规范化对局 schema + API | Task | Log | M1 | lead | logparse/build_match_db.py; api/server.py; data/jcc_matches.db; docs/project/API.md; docs/acceptance/log-102-2026-12-02.md; tests/test_match_db.py |
 | DATA-102 | 静态数据查询 API | Task | Static | M1 | lead | api/server.py (/api/static/*); docs/project/API.md |
