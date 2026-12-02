@@ -3,7 +3,7 @@
 > 自动生成，勿手改。源：tools/project_snapshot.json。
 > GitHub Issues/Milestones 是 durable 记录；本文件是可读镜像。
 
-## Backlog（21）
+## Backlog（19）
 
 | ID | 工作项 | 类型 | Area | Milestone | Owner | 验收/证据 |
 |---|---|---|---|---|---|---|
@@ -11,8 +11,6 @@
 | E4 | 数据库问答 v1 | Epic | QA | M3 | lead | 全库问答 + 引用 + 拒答 + 评测 |
 | E5 | 局内决策 v1 | Epic | Decision | M4 | lead | 可插拔接口 + 事件流 + 回放 |
 | E6 | 产品化 v1 | Epic | UI | M5 | lead | 日常入口 + 反馈闭环 |
-| DATA-102 | 静态数据查询 API | Task | Static | M1 | lead | 单位/装备/海克斯/羁绊/奖励可查；返回 source/version |
-| COMP-101 | 定义阵容码与评分口径 | Decision | Comp | M2 | lead | 写清 comp_code 定义、8 人比较、评分公式、置信度 |
 | COMP-102 | 从 5 局提取 8 人阵容码 | Task | Comp | M2 | lead | 每局 8 人 comp_code + board/items 证据 |
 | COMP-103 | 实时评分与验证 | Task | Comp | M2 | lead | 评分可复算；与人工判断抽样一致/差异有解释 |
 | QA-101 | 全库检索层 | Task | QA | M3 | lead | 问题能检索到单位/装备/海克斯/羁绊/对局 |
@@ -33,14 +31,11 @@
 
 | ID | 工作项 | 类型 | Area | Milestone | Owner | 验收/证据 |
 |---|---|---|---|---|---|---|
-| LOG-102 | 规范化对局 schema + API | Task | Log | M1 | lead | 统一 matches 表/JSON schema；查询 API 返回 8 人/回合/装备 |
+| COMP-101 | 定义阵容码与评分口径 | Decision | Comp | M2 | lead | 写清 comp_code 定义、8 人比较、评分公式、置信度 |
 
-## In Progress（2）
+## In Progress（0）
 
-| ID | 工作项 | 类型 | Area | Milestone | Owner | 验收/证据 |
-|---|---|---|---|---|---|---|
-| E1 | 静态数据 v1 | Epic | Static | M1 | lead | 每日刷新、版本 diff、覆盖审计、查询 API |
-| E2 | 对局数据 v1 | Epic | Log | M1 | lead | 常驻 watcher、全量对局、规范 schema、装备置信度、API |
+（无）
 
 ## Review（0）
 
@@ -50,11 +45,13 @@
 
 （无）
 
-## Done（12）
+## Done（16）
 
 | ID | 工作项 | 类型 | Area | Milestone | Owner | 验收/证据 |
 |---|---|---|---|---|---|---|
 | E0 | 项目治理 | Epic | Governance | M0 | lead | STATUS.md; docs/project/BOARD.md; https://github.com/yezhuangzhuang/jcc-coach/issues |
+| E1 | 静态数据 v1 | Epic | Static | M1 | lead | data/jcc_static.db; static_data/refresh.py; api/server.py; docs/project/API.md |
+| E2 | 对局数据 v1 | Epic | Log | M1 | lead | logparse/watch.py; logparse/build_match_db.py; api/server.py; data/jcc_matches.db |
 | DATA-001 | 官方静态库 v0.1 | Task | Static | M1 | lead | data/static_audit.json; docs/acceptance/data-layer-2026-12-02.md |
 | DATA-002 | 5 局日志解析 v0.1 | Task | Log | M1 | lead | data/matches/verify.json; docs/acceptance/data-layer-2026-12-02.md |
 | DATA-003 | 单位装备主表 v0.1 | Task | Log | M1 | lead | data/matches/verify.json |
@@ -66,3 +63,5 @@
 | OPS-006 | GitHub Issues 与 Milestones 镜像 | Task | Governance | M0 | lead | https://github.com/yezhuangzhuang/jcc-coach/issues; tools/issue_map.json |
 | DATA-101 | 静态库每日刷新 + 版本 diff | Task | Static | M1 | lead | static_data/refresh.py; data/refresh_report.json; data/static_active.json; docs/acceptance/data-101-2026-12-02.md; tests/test_refresh.py |
 | LOG-101 | 全量对局 watcher | Task | Log | M1 | lead | logparse/watch.py; data/watch_report.json; docs/acceptance/log-101-2026-12-02.md; tests/test_watcher.py |
+| LOG-102 | 规范化对局 schema + API | Task | Log | M1 | lead | logparse/build_match_db.py; api/server.py; data/jcc_matches.db; docs/project/API.md; tests/test_match_db.py |
+| DATA-102 | 静态数据查询 API | Task | Static | M1 | lead | api/server.py (/api/static/*); docs/project/API.md |

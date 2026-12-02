@@ -10,21 +10,21 @@ window.DASHBOARD_DATA = {
   },
   "stage": "data-layer-v0.1",
   "cycle": {
-    "id": "2026-W51",
+    "id": "2026-W52",
     "start": "2026-12-02",
-    "end": "2026-12-20",
-    "outcome": "静态库每日刷新 + 版本 diff"
+    "end": "2026-12-27",
+    "outcome": "规范化对局 schema + 查询 API"
   },
-  "headline": "W51 静态库每日刷新已完成：版本不变只审计，变化才重建；W52 进入对局 schema/API。",
+  "headline": "W52 规范化对局库 + 查询 API 已完成；M1 数据层 v1 完成；W53 进入阵容码定义。",
   "ring": {
     "value": 100,
-    "label": "M0 治理"
+    "label": "M1 数据层"
   },
   "health": {
-    "label": "M0 完成 · 数据层 v0.1"
+    "label": "M1 数据层完成 · 需求 3/4/5 未开始"
   },
   "stats": {
-    "done": 12,
+    "done": 16,
     "total": 36,
     "wip": 0,
     "blocked": 0,
@@ -34,16 +34,16 @@ window.DASHBOARD_DATA = {
     {
       "id": "1",
       "name": "真实静态数据",
-      "progress": 90,
-      "achieved": "100 单位 / 173 装备 / 341 海克斯 / 49 羁绊；审计通过；DATA-101 每日刷新/版本 diff/原子替换已完成。缺口：查询 API。",
-      "tone": "amber"
+      "progress": 100,
+      "achieved": "100 单位 / 173 装备 / 341 海克斯 / 49 羁绊；审计通过；每日刷新/版本 diff/原子替换/查询 API 已完成。",
+      "tone": "good"
     },
     {
       "id": "2",
       "name": "每局真实对局",
-      "progress": 70,
-      "achieved": "5 局；8 人；星级/HP/棋盘/装备主表；LOG-101 watcher 已通（6 日期/0 错误/幂等）。缺口：全量对局、API、装备全量。",
-      "tone": "amber"
+      "progress": 90,
+      "achieved": "5 局；8 人；星级/HP/棋盘/装备主表；watcher 10 分钟轮询；match DB + 查询 API 已通。缺口：更多实战样本、装备全量。",
+      "tone": "good"
     },
     {
       "id": "3",
@@ -85,13 +85,18 @@ window.DASHBOARD_DATA = {
     },
     {
       "tone": "good",
-      "title": "W51 静态刷新已通",
-      "body": "首次 rebuilt、第二次 checked、--force 重建都通过；audit 全 ok；旧库自动备份；版本不变不重建。"
+      "title": "W52 对局 API 已通",
+      "body": "5 局落成 jcc_matches.db：40 人、1119 回合、5563 棋盘行；只读 JSON API 冒烟通过。"
+    },
+    {
+      "tone": "good",
+      "title": "M1 数据层 v1 完成",
+      "body": "静态每日刷新 + 10 分钟 watcher + 规范化对局库 + 查询 API；下一步不再加数据功能。"
     },
     {
       "tone": "good",
       "title": "下一步只有一个",
-      "body": "W52 只做 LOG-102 规范化对局 schema + 查询 API；静态刷新已收尾，不回头加需求。"
+      "body": "W53 只做 COMP-101：定义 comp_code 与 8 人评分口径；先定口径，不写评分代码。"
     }
   ],
   "milestones": [
@@ -106,8 +111,8 @@ window.DASHBOARD_DATA = {
       "id": "M1",
       "title": "Data Layer v1",
       "target": "2026-12-13",
-      "status": "Backlog",
-      "progress": 56
+      "status": "Done",
+      "progress": 78
     },
     {
       "id": "M2",
@@ -142,50 +147,62 @@ window.DASHBOARD_DATA = {
     {
       "id": "E1",
       "title": "静态数据 v1",
-      "status": "In Progress",
+      "status": "Done",
       "owner": "lead"
     },
     {
       "id": "E2",
       "title": "对局数据 v1",
-      "status": "In Progress",
-      "owner": "lead"
-    },
-    {
-      "id": "E3",
-      "title": "阵容码库 v1",
-      "status": "Backlog",
-      "owner": "lead"
-    },
-    {
-      "id": "DATA-101",
-      "title": "静态库每日刷新 + 版本 diff",
       "status": "Done",
       "owner": "lead"
     },
     {
-      "id": "COMP-101",
-      "title": "定义阵容码与评分口径",
+      "id": "E4",
+      "title": "数据库问答 v1",
       "status": "Backlog",
       "owner": "lead"
     },
     {
-      "id": "COMP-102",
-      "title": "从 5 局提取 8 人阵容码",
+      "id": "LOG-102",
+      "title": "规范化对局 schema + API",
+      "status": "Done",
+      "owner": "lead"
+    },
+    {
+      "id": "DATA-102",
+      "title": "静态数据查询 API",
+      "status": "Done",
+      "owner": "lead"
+    },
+    {
+      "id": "COMP-103",
+      "title": "实时评分与验证",
       "status": "Backlog",
       "owner": "lead"
     },
     {
-      "id": "DEC-003",
-      "title": "问答模型/范围/拒答",
+      "id": "QA-101",
+      "title": "全库检索层",
+      "status": "Backlog",
+      "owner": "lead"
+    },
+    {
+      "id": "QA-102",
+      "title": "引用与拒答",
+      "status": "Backlog",
+      "owner": "lead"
+    },
+    {
+      "id": "QA-103",
+      "title": "问答评测集",
       "status": "Backlog",
       "owner": "lead"
     }
   ],
   "ready": [
     {
-      "id": "LOG-102",
-      "title": "规范化对局 schema + API",
+      "id": "COMP-101",
+      "title": "定义阵容码与评分口径",
       "status": "Ready",
       "owner": "lead"
     }

@@ -6,8 +6,8 @@
 
 - 项目：金铲铲陪练
 - 阶段：data-layer-v0.1
-- 当前 cycle：2026-W51（2026-12-02 → 2026-12-20）
-- 本 cycle 唯一结果：静态库每日刷新 + 版本 diff
+- 当前 cycle：2026-W52（2026-12-02 → 2026-12-27）
+- 本 cycle 唯一结果：规范化对局 schema + 查询 API
 - 仓库：https://github.com/yezhuangzhuang/jcc-coach
 - Issues：https://github.com/yezhuangzhuang/jcc-coach/issues
 - 公开镜像：https://github.com/yezhuangzhuang/jcc-coach-status
@@ -18,9 +18,9 @@
 
 | 指标 | 值 |
 |---|---:|
-| Done / 总工作项 | 12 / 36 |
-| Done 证据覆盖 | 12/12 (100%) |
-| In Progress（含 Epic） | 2 |
+| Done / 总工作项 | 16 / 36 |
+| Done 证据覆盖 | 16/16 (100%) |
+| In Progress（含 Epic） | 0 |
 | Blocked | 0 |
 | Ready | 1 |
 | WIP 上限 | 2 |
@@ -29,18 +29,19 @@
 
 | ID | 工作项 | 状态 | 类型 | Owner |
 |---|---|---|---|---|
-| E1 | 静态数据 v1 | In Progress | Epic | lead |
-| E2 | 对局数据 v1 | In Progress | Epic | lead |
-| E3 | 阵容码库 v1 | Backlog | Epic | lead |
-| DATA-101 | 静态库每日刷新 + 版本 diff | Done | Task | lead |
-| COMP-101 | 定义阵容码与评分口径 | Backlog | Decision | lead |
-| COMP-102 | 从 5 局提取 8 人阵容码 | Backlog | Task | lead |
-| DEC-003 | 问答模型/范围/拒答 | Backlog | Decision | lead |
+| E1 | 静态数据 v1 | Done | Epic | lead |
+| E2 | 对局数据 v1 | Done | Epic | lead |
+| E4 | 数据库问答 v1 | Backlog | Epic | lead |
+| LOG-102 | 规范化对局 schema + API | Done | Task | lead |
+| DATA-102 | 静态数据查询 API | Done | Task | lead |
+| COMP-103 | 实时评分与验证 | Backlog | Task | lead |
+| QA-101 | 全库检索层 | Backlog | Task | lead |
+| QA-102 | 引用与拒答 | Backlog | Task | lead |
+| QA-103 | 问答评测集 | Backlog | Task | lead |
 
 ## 进行中
 
-- E1 静态数据 v1（Static）
-- E2 对局数据 v1（Log）
+（无）
 
 ## 阻塞
 
@@ -48,14 +49,14 @@
 
 ## 下一步 Ready
 
-- LOG-102 规范化对局 schema + API（M，验收：统一 matches 表/JSON schema；查询 API 返回 8 人/回合/装备）
+- COMP-101 定义阵容码与评分口径（M，验收：写清 comp_code 定义、8 人比较、评分公式、置信度）
 
 ## 里程碑
 
 | ID | 里程碑 | 结果 | 目标 | 状态 | 进度 |
 |---|---|---|---|---|---:|
 | M0 | Project OS | 仓库/看板/STATUS/CI/第一次复盘 | 2026-12-06 | Done | 100% |
-| M1 | Data Layer v1 | 每日刷新 + 全量对局 watcher + 数据 API | 2026-12-13 | Backlog | 56% |
+| M1 | Data Layer v1 | 每日刷新 + 全量对局 watcher + 数据 API | 2026-12-13 | Done | 78% |
 | M2 | Comp DB v1 | 8 人阵容码 + 实时评分 + 验证 | 2026-12-20 | Backlog | 0% |
 | M3 | Q&A v1 | 全库问答 + 引用 + 拒答 + 评测 | 2026-12-27 | Backlog | 0% |
 | M4 | Decision v1 | 可插拔局内决策接口 + 回放 | 2027-01-10 | Backlog | 0% |
@@ -63,7 +64,7 @@
 
 ## 决策队列
 
-- COMP-101 定义阵容码与评分口径（Backlog）
+- COMP-101 定义阵容码与评分口径（Ready）
 - DEC-102 决策边界与安全（Backlog）
 - DEC-001 阵容码定义/评分口径（Backlog）
 - DEC-002 装备 hero 字段语义（Backlog）

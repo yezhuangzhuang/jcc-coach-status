@@ -23,6 +23,8 @@
     python logparse/extract.py --date 2026_11_20
     python logparse/watch.py --once
     python logparse/watch.py
+    python logparse/build_match_db.py
+    python api/server.py --port 8767
     python logparse/verify.py
     python -m unittest discover -s tests -v
     python tools/project_sync.py --write

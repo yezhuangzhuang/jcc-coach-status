@@ -20,37 +20,39 @@ ul{padding-left:20px} li{margin:4px 0}
 <div class='muted'>本地镜像 · 源：tools/project_snapshot.json · 更新时间：2026-12-02</div>
 <div class='note'>github.com 网页在当前网络不可达（api.github.com 可达）；这是本地状态镜像。GitHub 仓库和 Issues 仍然存在，网络恢复后可在网页打开。</div>
 <div class='cards'>
-<div class='card'><span class='muted'>Done</span><b>12/36</b></div>
-<div class='card'><span class='muted'>证据覆盖</span><b>12/12</b></div>
-<div class='card'><span class='muted'>In Progress</span><b>2</b></div>
+<div class='card'><span class='muted'>Done</span><b>16/36</b></div>
+<div class='card'><span class='muted'>证据覆盖</span><b>16/16</b></div>
+<div class='card'><span class='muted'>In Progress</span><b>0</b></div>
 <div class='card'><span class='muted'>Blocked</span><b>0</b></div>
 <div class='card'><span class='muted'>Ready</span><b>1</b></div>
 </div>
 <h2>当前 cycle</h2>
-<p><b>2026-W51</b>（2026-12-02 → 2026-12-20）<br>静态库每日刷新 + 版本 diff</p>
+<p><b>2026-W52</b>（2026-12-02 → 2026-12-27）<br>规范化对局 schema + 查询 API</p>
 <h2>当前 cycle 工作项</h2>
 <table><tr><th>ID</th><th>工作项</th><th>状态</th><th>类型</th><th>Owner</th></tr>
-<tr><td>E1</td><td>静态数据 v1</td><td><span class='tag prog'>In Progress</span></td><td>Epic</td><td>lead</td></tr>
-<tr><td>E2</td><td>对局数据 v1</td><td><span class='tag prog'>In Progress</span></td><td>Epic</td><td>lead</td></tr>
-<tr><td>E3</td><td>阵容码库 v1</td><td><span class='tag '>Backlog</span></td><td>Epic</td><td>lead</td></tr>
-<tr><td>DATA-101</td><td>静态库每日刷新 + 版本 diff</td><td><span class='tag done'>Done</span></td><td>Task</td><td>lead</td></tr>
-<tr><td>COMP-101</td><td>定义阵容码与评分口径</td><td><span class='tag '>Backlog</span></td><td>Decision</td><td>lead</td></tr>
-<tr><td>COMP-102</td><td>从 5 局提取 8 人阵容码</td><td><span class='tag '>Backlog</span></td><td>Task</td><td>lead</td></tr>
-<tr><td>DEC-003</td><td>问答模型/范围/拒答</td><td><span class='tag '>Backlog</span></td><td>Decision</td><td>lead</td></tr>
+<tr><td>E1</td><td>静态数据 v1</td><td><span class='tag done'>Done</span></td><td>Epic</td><td>lead</td></tr>
+<tr><td>E2</td><td>对局数据 v1</td><td><span class='tag done'>Done</span></td><td>Epic</td><td>lead</td></tr>
+<tr><td>E4</td><td>数据库问答 v1</td><td><span class='tag '>Backlog</span></td><td>Epic</td><td>lead</td></tr>
+<tr><td>LOG-102</td><td>规范化对局 schema + API</td><td><span class='tag done'>Done</span></td><td>Task</td><td>lead</td></tr>
+<tr><td>DATA-102</td><td>静态数据查询 API</td><td><span class='tag done'>Done</span></td><td>Task</td><td>lead</td></tr>
+<tr><td>COMP-103</td><td>实时评分与验证</td><td><span class='tag '>Backlog</span></td><td>Task</td><td>lead</td></tr>
+<tr><td>QA-101</td><td>全库检索层</td><td><span class='tag '>Backlog</span></td><td>Task</td><td>lead</td></tr>
+<tr><td>QA-102</td><td>引用与拒答</td><td><span class='tag '>Backlog</span></td><td>Task</td><td>lead</td></tr>
+<tr><td>QA-103</td><td>问答评测集</td><td><span class='tag '>Backlog</span></td><td>Task</td><td>lead</td></tr>
 </table>
 <h2>下一步 Ready</h2><ul>
-<li><b>LOG-102</b> 规范化对局 schema + API — 统一 matches 表/JSON schema；查询 API 返回 8 人/回合/装备（M）</li>
+<li><b>COMP-101</b> 定义阵容码与评分口径 — 写清 comp_code 定义、8 人比较、评分公式、置信度（M）</li>
 </ul>
 <h2>里程碑</h2><table><tr><th>ID</th><th>里程碑</th><th>结果</th><th>目标</th><th>状态</th></tr>
 <tr><td>M0</td><td>Project OS</td><td>仓库/看板/STATUS/CI/第一次复盘</td><td>2026-12-06</td><td>Done</td></tr>
-<tr><td>M1</td><td>Data Layer v1</td><td>每日刷新 + 全量对局 watcher + 数据 API</td><td>2026-12-13</td><td>Backlog</td></tr>
+<tr><td>M1</td><td>Data Layer v1</td><td>每日刷新 + 全量对局 watcher + 数据 API</td><td>2026-12-13</td><td>Done</td></tr>
 <tr><td>M2</td><td>Comp DB v1</td><td>8 人阵容码 + 实时评分 + 验证</td><td>2026-12-20</td><td>Backlog</td></tr>
 <tr><td>M3</td><td>Q&amp;A v1</td><td>全库问答 + 引用 + 拒答 + 评测</td><td>2026-12-27</td><td>Backlog</td></tr>
 <tr><td>M4</td><td>Decision v1</td><td>可插拔局内决策接口 + 回放</td><td>2027-01-10</td><td>Backlog</td></tr>
 <tr><td>M5</td><td>Product v1</td><td>日常入口 + 反馈闭环</td><td>2027-01-24</td><td>Backlog</td></tr>
 </table>
 <h2>决策队列</h2><ul>
-<li><b>COMP-101</b> 定义阵容码与评分口径（Backlog）</li>
+<li><b>COMP-101</b> 定义阵容码与评分口径（Ready）</li>
 <li><b>DEC-102</b> 决策边界与安全（Backlog）</li>
 <li><b>DEC-001</b> 阵容码定义/评分口径（Backlog）</li>
 <li><b>DEC-002</b> 装备 hero 字段语义（Backlog）</li>
@@ -60,25 +62,20 @@ ul{padding-left:20px} li{margin:4px 0}
 <li><b>DEC-006</b> 产品形态/实时边界（Backlog）</li>
 </ul>
 <h2>全部工作项</h2>
-<h3>In Progress（2）</h3>
-<table><tr><th>ID</th><th>工作项</th><th>类型</th><th>Area</th><th>Milestone</th><th>Evidence/验收</th></tr>
-<tr><td>E1</td><td>静态数据 v1</td><td>Epic</td><td>Static</td><td>M1</td><td>每日刷新、版本 diff、覆盖审计、查询 API</td></tr>
-<tr><td>E2</td><td>对局数据 v1</td><td>Epic</td><td>Log</td><td>M1</td><td>常驻 watcher、全量对局、规范 schema、装备置信度、API</td></tr>
-</table>
+<h3>In Progress（0）</h3>
+<p class='muted'>无</p>
 <h3>Blocked（0）</h3>
 <p class='muted'>无</p>
 <h3>Ready（1）</h3>
 <table><tr><th>ID</th><th>工作项</th><th>类型</th><th>Area</th><th>Milestone</th><th>Evidence/验收</th></tr>
-<tr><td>LOG-102</td><td>规范化对局 schema + API</td><td>Task</td><td>Log</td><td>M1</td><td>统一 matches 表/JSON schema；查询 API 返回 8 人/回合/装备</td></tr>
+<tr><td>COMP-101</td><td>定义阵容码与评分口径</td><td>Decision</td><td>Comp</td><td>M2</td><td>写清 comp_code 定义、8 人比较、评分公式、置信度</td></tr>
 </table>
-<h3>Backlog（21）</h3>
+<h3>Backlog（19）</h3>
 <table><tr><th>ID</th><th>工作项</th><th>类型</th><th>Area</th><th>Milestone</th><th>Evidence/验收</th></tr>
 <tr><td>E3</td><td>阵容码库 v1</td><td>Epic</td><td>Comp</td><td>M2</td><td>8 人阵容码 + 实时评分 + 验证</td></tr>
 <tr><td>E4</td><td>数据库问答 v1</td><td>Epic</td><td>QA</td><td>M3</td><td>全库问答 + 引用 + 拒答 + 评测</td></tr>
 <tr><td>E5</td><td>局内决策 v1</td><td>Epic</td><td>Decision</td><td>M4</td><td>可插拔接口 + 事件流 + 回放</td></tr>
 <tr><td>E6</td><td>产品化 v1</td><td>Epic</td><td>UI</td><td>M5</td><td>日常入口 + 反馈闭环</td></tr>
-<tr><td>DATA-102</td><td>静态数据查询 API</td><td>Task</td><td>Static</td><td>M1</td><td>单位/装备/海克斯/羁绊/奖励可查；返回 source/version</td></tr>
-<tr><td>COMP-101</td><td>定义阵容码与评分口径</td><td>Decision</td><td>Comp</td><td>M2</td><td>写清 comp_code 定义、8 人比较、评分公式、置信度</td></tr>
 <tr><td>COMP-102</td><td>从 5 局提取 8 人阵容码</td><td>Task</td><td>Comp</td><td>M2</td><td>每局 8 人 comp_code + board/items 证据</td></tr>
 <tr><td>COMP-103</td><td>实时评分与验证</td><td>Task</td><td>Comp</td><td>M2</td><td>评分可复算；与人工判断抽样一致/差异有解释</td></tr>
 <tr><td>QA-101</td><td>全库检索层</td><td>Task</td><td>QA</td><td>M3</td><td>问题能检索到单位/装备/海克斯/羁绊/对局</td></tr>
@@ -97,9 +94,11 @@ ul{padding-left:20px} li{margin:4px 0}
 </table>
 <h3>Review（0）</h3>
 <p class='muted'>无</p>
-<h3>Done（12）</h3>
+<h3>Done（16）</h3>
 <table><tr><th>ID</th><th>工作项</th><th>类型</th><th>Area</th><th>Milestone</th><th>Evidence/验收</th></tr>
 <tr><td>E0</td><td>项目治理</td><td>Epic</td><td>Governance</td><td>M0</td><td>STATUS.md; docs/project/BOARD.md; https://github.com/yezhuangzhuang/jcc-coach/issues</td></tr>
+<tr><td>E1</td><td>静态数据 v1</td><td>Epic</td><td>Static</td><td>M1</td><td>data/jcc_static.db; static_data/refresh.py; api/server.py; docs/project/API.md</td></tr>
+<tr><td>E2</td><td>对局数据 v1</td><td>Epic</td><td>Log</td><td>M1</td><td>logparse/watch.py; logparse/build_match_db.py; api/server.py; data/jcc_matches.db</td></tr>
 <tr><td>DATA-001</td><td>官方静态库 v0.1</td><td>Task</td><td>Static</td><td>M1</td><td>data/static_audit.json; docs/acceptance/data-layer-2026-12-02.md</td></tr>
 <tr><td>DATA-002</td><td>5 局日志解析 v0.1</td><td>Task</td><td>Log</td><td>M1</td><td>data/matches/verify.json; docs/acceptance/data-layer-2026-12-02.md</td></tr>
 <tr><td>DATA-003</td><td>单位装备主表 v0.1</td><td>Task</td><td>Log</td><td>M1</td><td>data/matches/verify.json</td></tr>
@@ -111,6 +110,8 @@ ul{padding-left:20px} li{margin:4px 0}
 <tr><td>OPS-006</td><td>GitHub Issues 与 Milestones 镜像</td><td>Task</td><td>Governance</td><td>M0</td><td>https://github.com/yezhuangzhuang/jcc-coach/issues; tools/issue_map.json</td></tr>
 <tr><td>DATA-101</td><td>静态库每日刷新 + 版本 diff</td><td>Task</td><td>Static</td><td>M1</td><td>static_data/refresh.py; data/refresh_report.json; data/static_active.json; docs/acceptance/data-101-2026-12-02.md; tests/test_refresh.py</td></tr>
 <tr><td>LOG-101</td><td>全量对局 watcher</td><td>Task</td><td>Log</td><td>M1</td><td>logparse/watch.py; data/watch_report.json; docs/acceptance/log-101-2026-12-02.md; tests/test_watcher.py</td></tr>
+<tr><td>LOG-102</td><td>规范化对局 schema + API</td><td>Task</td><td>Log</td><td>M1</td><td>logparse/build_match_db.py; api/server.py; data/jcc_matches.db; docs/project/API.md; tests/test_match_db.py</td></tr>
+<tr><td>DATA-102</td><td>静态数据查询 API</td><td>Task</td><td>Static</td><td>M1</td><td>api/server.py (/api/static/*); docs/project/API.md</td></tr>
 </table>
 <h2>本地文档</h2><ul>
 <li><a href='docs/project/HOW-TO-READ.md'>阅读指南</a></li>
