@@ -15,7 +15,7 @@ window.DASHBOARD_DATA = {
     "end": "2026-12-13",
     "outcome": "全量对局 watcher：可读日志自动入库"
   },
-  "headline": "M0 已完成；数据层 v0.1 可用；下一步 LOG-101 全量对局 watcher。",
+  "headline": "W50 全量对局 watcher 已完成：6 个可读日期、0 错误、5 局不重复；W51 进入静态库每日刷新。",
   "ring": {
     "value": 100,
     "label": "M0 治理"
@@ -41,8 +41,8 @@ window.DASHBOARD_DATA = {
     {
       "id": "2",
       "name": "每局真实对局",
-      "progress": 60,
-      "achieved": "5 局；8 人；UIN→座位 8/8；星级/HP/棋盘/装备主表。缺口：常驻 watcher、全量对局、API。",
+      "progress": 70,
+      "achieved": "5 局；8 人；星级/HP/棋盘/装备主表；LOG-101 watcher 已通（6 日期/0 错误/幂等）。缺口：全量对局、API、装备全量。",
       "tone": "amber"
     },
     {
@@ -80,8 +80,13 @@ window.DASHBOARD_DATA = {
     },
     {
       "tone": "good",
+      "title": "LOG-101 watcher 已通",
+      "body": "6 个可读日期、0 错误；第二次运行 0 处理，幂等通过；对局仍是 5 局，没有重复。"
+    },
+    {
+      "tone": "good",
       "title": "下一步只有一个",
-      "body": "2026-W50 只做 LOG-101 全量对局 watcher；静态每日刷新排后，不抢 WIP。"
+      "body": "W51 只做 DATA-101 静态库每日刷新 + 版本 diff；watcher 已收尾，不回头加需求。"
     }
   ],
   "milestones": [
