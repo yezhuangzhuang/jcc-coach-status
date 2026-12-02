@@ -24,11 +24,9 @@
 | DEC-005 | 日志独占的采集触发 | Decision | Log | M1 | lead | 滚动/关闭/其他触发方式的可行性与限制 |
 | DEC-006 | 产品形态/实时边界 | Decision | UI | M5 | lead | 网页/桌面/overlay 取舍；明确不做实时操作 |
 
-## Ready（1）
+## Ready（0）
 
-| ID | 工作项 | 类型 | Area | Milestone | Owner | 验收/证据 |
-|---|---|---|---|---|---|---|
-| COMP-103 | 实时评分与验证 | Task | Comp | M2 | lead | 评分可复算；与人工判断抽样一致/差异有解释 |
+（无）
 
 ## In Progress（1）
 
@@ -40,9 +38,11 @@
 
 （无）
 
-## Blocked（0）
+## Blocked（1）
 
-（无）
+| ID | 工作项 | 类型 | Area | Milestone | Owner | 验收/证据 |
+|---|---|---|---|---|---|---|
+| COMP-103 | 实时评分与验证 | Task | Comp | M2 | lead | 评分可复算；与人工判断抽样一致/差异有解释 |
 
 ## Done（19）
 

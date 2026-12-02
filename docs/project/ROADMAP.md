@@ -13,8 +13,8 @@
 
 ## 当前 cycle
 
-2026-W54（提前启动）：5 局 40 人阵容码提取（COMP-102）。已完成；报告见 docs/project/WEEKLY/2026-W54.md。
+2026-W55：补 8 个缺失名次 + 评分验证。**Blocked**；survivor 名次不在客户端日志里。报告见 docs/project/WEEKLY/2026-W55.md。
 
 ## 下一 cycle
 
-2026-W55：补 8 个缺失名次，做评分/验证（COMP-103）。
+2026-W56：先解决名次来源；没有全 8 人名次就不做 top4/win rate。

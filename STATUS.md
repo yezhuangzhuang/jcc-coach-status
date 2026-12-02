@@ -5,9 +5,9 @@
 ## 现在
 
 - 项目：金铲铲陪练
-- 阶段：comp-records-v0
-- 当前 cycle：2026-W54（2026-12-02 → 2027-01-10）
-- 本 cycle 唯一结果：5 局 40 人阵容码提取
+- 阶段：comp-stats-partial
+- 当前 cycle：2026-W55（2026-12-02 → 2027-01-17）
+- 本 cycle 唯一结果：补 8 个缺失名次 + 阵容评分验证
 - 仓库：https://github.com/yezhuangzhuang/jcc-coach
 - Issues：https://github.com/yezhuangzhuang/jcc-coach/issues
 - 公开镜像：https://github.com/yezhuangzhuang/jcc-coach-status
@@ -21,8 +21,8 @@
 | Done / 总工作项 | 19 / 37 |
 | Done 证据覆盖 | 19/19 (100%) |
 | In Progress（含 Epic） | 1 |
-| Blocked | 0 |
-| Ready | 1 |
+| Blocked | 1 |
+| Ready | 0 |
 | WIP 上限 | 2 |
 
 ## 当前 cycle
@@ -30,7 +30,7 @@
 | ID | 工作项 | 状态 | 类型 | Owner |
 |---|---|---|---|---|
 | E3 | 阵容码库 v1 | In Progress | Epic | lead |
-| COMP-102 | 从 5 局提取 8 人阵容码 | Done | Task | lead |
+| COMP-103 | 实时评分与验证 | Blocked | Task | lead |
 
 ## 进行中
 
@@ -38,11 +38,11 @@
 
 ## 阻塞
 
-（无）
+- COMP-103 实时评分与验证：原因 8 个活到最后的玩家最终名次不在客户端日志里；只有出局名次和本人名次，不能靠血量猜；下次检查 2026-12-06 检查是否有打完整局的日志/新的数据源；否则先只统计已知名次
 
 ## 下一步 Ready
 
-- COMP-103 实时评分与验证（L，验收：评分可复算；与人工判断抽样一致/差异有解释）
+（无）
 
 ## 里程碑
 

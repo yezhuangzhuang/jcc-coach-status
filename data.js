@@ -3,31 +3,31 @@ window.DASHBOARD_DATA = {
   "project": {
     "id": "jcc-coach",
     "name": "金铲铲陪练",
-    "stage": "comp-records-v0",
+    "stage": "comp-stats-partial",
     "repo": "https://github.com/yezhuangzhuang/jcc-coach",
     "updated": "2026-12-02",
     "owner": "lead"
   },
-  "stage": "comp-records-v0",
+  "stage": "comp-stats-partial",
   "cycle": {
-    "id": "2026-W54",
+    "id": "2026-W55",
     "start": "2026-12-02",
-    "end": "2027-01-10",
-    "outcome": "5 局 40 人阵容码提取"
+    "end": "2027-01-17",
+    "outcome": "补 8 个缺失名次 + 阵容评分验证"
   },
-  "headline": "W54 5 局 40 条 8 人阵容码已入库；W55 补 8 个缺失名次后做评分。",
+  "headline": "W55 被 8 个 survivor 名次卡住：日志没有最终名次，不做猜测；W56 先解决名次来源。",
   "ring": {
     "value": 67,
     "label": "M2 阵容码"
   },
   "health": {
-    "label": "M1 数据层完成 · M2 已入库"
+    "label": "M1 数据层完成 · M2 部分阻塞"
   },
   "stats": {
     "done": 19,
     "total": 37,
     "wip": 0,
-    "blocked": 0,
+    "blocked": 1,
     "evidence": 100
   },
   "requirements": [
@@ -48,8 +48,8 @@ window.DASHBOARD_DATA = {
     {
       "id": "3",
       "name": "8 人阵容码 + 实时评分",
-      "progress": 50,
-      "achieved": "5 局 40 条 8 人阵容码；unknown=0；high 26 / medium 13 / low 1；全部带 patch。缺口：8 个名次缺失，评分未算。",
+      "progress": 60,
+      "achieved": "5 局 40 条 8 人阵容码；unknown=0；全部带 patch；已知名次 32/40。缺口：8 个 survivor 名次无来源，完整强度未算。",
       "tone": "amber"
     },
     {
@@ -89,14 +89,14 @@ window.DASHBOARD_DATA = {
       "body": "5 局 × 8 人；unknown=0；全部带 patch s19-19.19.1；API 可查。"
     },
     {
-      "tone": "warn",
-      "title": "8 个名次缺失",
-      "body": "活到最后的玩家日志没给最终名次；不补名次就不能算 top4/win rate。"
+      "tone": "bad",
+      "title": "W55 被名次卡住",
+      "body": "survivor 最终名次不在客户端日志里；只有出局名次和本人名次。不用血量猜，所以 COMP-103 Blocked。"
     },
     {
       "tone": "good",
       "title": "下一步只有一个",
-      "body": "W55 只做 COMP-103：先补 8 个名次，再做评分和 10 条人工抽样。"
+      "body": "W56 先解决名次来源：打一局完整到结束，确认是否有全 8 人名次。"
     }
   ],
   "milestones": [
@@ -151,20 +151,13 @@ window.DASHBOARD_DATA = {
       "owner": "lead"
     },
     {
-      "id": "COMP-102",
-      "title": "从 5 局提取 8 人阵容码",
-      "status": "Done",
-      "owner": "lead"
-    }
-  ],
-  "ready": [
-    {
       "id": "COMP-103",
       "title": "实时评分与验证",
-      "status": "Ready",
+      "status": "Blocked",
       "owner": "lead"
     }
   ],
+  "ready": [],
   "static": [
     {
       "label": "单位",
