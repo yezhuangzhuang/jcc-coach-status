@@ -10,6 +10,7 @@
 - 本 cycle 唯一结果：项目可观测：仓库 + 看板 + STATUS + CI + 第一次周复盘
 - 仓库：https://github.com/yezhuangzhuang/jcc-coach
 - Issues：https://github.com/yezhuangzhuang/jcc-coach/issues
+- 公开镜像：https://github.com/yezhuangzhuang/jcc-coach-status
 - 更新时间：2026-12-02
 
 ## 指标
