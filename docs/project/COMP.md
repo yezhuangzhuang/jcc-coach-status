@@ -58,12 +58,13 @@ rank_status：
 - ranked：有最终名次
 - survivor_unknown：客户端提前结束，未拿到最终名次
 
-现在 5 局：
+现在 12 局（2026-12-03 下午新客户端）：
 
-- 40 行
+- 96 行
 - unknown=0
-- ranked=32
-- survivor_unknown=8
+- ranked=79
+- survivor_unknown=17
+- 真人 73 行、AI 23 行
 - 全部带 patch_id=s19-19.19.1
 
 ## 5. 聚合统计（不是每局评分）
@@ -97,7 +98,7 @@ rank_status：
 
 ## 7. 验收
 
-- 5 局 × 8 人 = 40 条；unknown ≤10%。
+- 12 局 × 8 人 = 96 条；unknown ≤10%。
 - 同一 comp_key 的 comp_code 一致。
 - 同一输入两次统计结果一致。
 - partial 局必须标 rank_status，不拿血量猜名次。

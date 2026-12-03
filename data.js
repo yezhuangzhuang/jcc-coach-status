@@ -23,8 +23,8 @@ window.DASHBOARD_DATA = {
     "task": "COMP-103",
     "task_title": "8 人阵容强度统计 + 验证",
     "status": "Blocked",
-    "reason": "3 个 partial 局在我死亡时客户端就结束，survivor 的最终名次没有写进调试日志；完整局能拿到全 8 人。",
-    "next": "打开一局完整回放，解析 FrameSyncReplayData；拿到 8 人名次后再算 top4/win/avg_place。",
+    "reason": "12 局里有 17 条 survivor 名次没拿到；新客户端截图局还有真人/AI 混排，不能把 AI 当真人对手。",
+    "next": "先修新客户端自动采集和真人/AI 标记；再用完整日志补名次，回放只做当前版本临时补数。",
     "progress": 60
   },
   "requirements": [
@@ -47,7 +47,7 @@ window.DASHBOARD_DATA = {
       "tone": "amber",
       "milestone": "M1",
       "cycle": "W52",
-      "now": "5 局 8 人；watcher + match DB/API；名次覆盖 32/40（80%）；装备行覆盖约 54%。",
+      "now": "12 局 96 条；watcher + match DB/API；名次覆盖 79/96（82%）；装备行覆盖约 53%。",
       "gap": "8 个 survivor 名次、装备全量、更多实战样本；不是 100%。"
     },
     {
@@ -58,8 +58,8 @@ window.DASHBOARD_DATA = {
       "tone": "bad",
       "milestone": "M2",
       "cycle": "W55",
-      "now": "5 局 40 条 8 人阵容码；unknown=0；全部带 patch；32/40 有最终名次。",
-      "gap": "3 个 partial 局缺 8 个 survivor 名次；完整回放/记录还没接上。"
+      "now": "12 局 96 条 8 人阵容码；unknown=0；全部带 patch；79/96 有最终名次；真人 73、AI 23。",
+      "gap": "17 条 survivor 名次缺失；新客户端自动采集还没接上。"
     },
     {
       "id": "R4",
@@ -196,9 +196,9 @@ window.DASHBOARD_DATA = {
     "wip": 0,
     "blocked": 1,
     "evidence": 100,
-    "rank_known": 32,
-    "rank_total": 40,
-    "equip_coverage": 54
+    "rank_known": 79,
+    "rank_total": 96,
+    "equip_coverage": 53
   },
   "static": [
     {
@@ -224,39 +224,88 @@ window.DASHBOARD_DATA = {
   ],
   "matches": [
     {
-      "when": "11-20 19:06",
-      "rank": 3,
+      "when": "12-03 19:47",
+      "rank": 2,
       "turns": 31,
-      "unit_items": 318,
-      "line_coverage": 0.547
+      "unit_items": 247,
+      "line_coverage": 0.526
     },
     {
-      "when": "11-23 20:43",
-      "rank": 4,
-      "turns": 38,
-      "unit_items": 264,
-      "line_coverage": 0.54
-    },
-    {
-      "when": "11-20 20:54",
-      "rank": 3,
-      "turns": 37,
-      "unit_items": 244,
-      "line_coverage": 0.493
-    },
-    {
-      "when": "11-23 20:02",
+      "when": "12-03 15:58",
       "rank": 1,
-      "turns": 38,
-      "unit_items": 321,
-      "line_coverage": 0.568
+      "turns": 40,
+      "unit_items": 194,
+      "line_coverage": 0.452
     },
     {
-      "when": "12-01 21:47",
+      "when": "12-03 17:21",
+      "rank": 2,
+      "turns": 37,
+      "unit_items": 298,
+      "line_coverage": 0.575
+    },
+    {
+      "when": "12-03 20:20",
+      "rank": 6,
+      "turns": 33,
+      "unit_items": 329,
+      "line_coverage": 0.589
+    },
+    {
+      "when": "12-03 22:04",
       "rank": 4,
       "turns": 28,
-      "unit_items": 254,
-      "line_coverage": 0.575
+      "unit_items": 230,
+      "line_coverage": 0.477
+    },
+    {
+      "when": "12-03 16:39",
+      "rank": 2,
+      "turns": 40,
+      "unit_items": 312,
+      "line_coverage": 0.519
+    },
+    {
+      "when": "12-03 21:27",
+      "rank": 3,
+      "turns": 34,
+      "unit_items": 287,
+      "line_coverage": 0.539
+    },
+    {
+      "when": "12-03 15:20",
+      "rank": 1,
+      "turns": 37,
+      "unit_items": 233,
+      "line_coverage": 0.495
+    },
+    {
+      "when": "12-03 19:12",
+      "rank": 3,
+      "turns": 33,
+      "unit_items": 287,
+      "line_coverage": 0.522
+    },
+    {
+      "when": "12-03 20:56",
+      "rank": 5,
+      "turns": 28,
+      "unit_items": 253,
+      "line_coverage": 0.532
+    },
+    {
+      "when": "12-03 18:36",
+      "rank": 4,
+      "turns": 33,
+      "unit_items": 389,
+      "line_coverage": 0.59
+    },
+    {
+      "when": "12-03 18:00",
+      "rank": 1,
+      "turns": 34,
+      "unit_items": 262,
+      "line_coverage": 0.504
     }
   ],
   "risks": [

@@ -65,5 +65,5 @@
 | LOG-102 | 规范化对局 schema + API | Task | Log | M1 | lead | logparse/build_match_db.py; api/server.py; data/jcc_matches.db; docs/project/API.md; docs/acceptance/log-102-2026-12-02.md; tests/test_match_db.py |
 | DATA-102 | 静态数据查询 API | Task | Static | M1 | lead | api/server.py (/api/static/*); docs/project/API.md |
 | COMP-101 | 定义阵容码与 8 人收录口径 | Decision | Comp | M2 | lead | docs/project/COMP.md; docs/project/DECISIONS/ADR-0006-comp-code-and-scoring.md |
-| COMP-102 | 从 5 局提取 8 人阵容码 | Task | Comp | M2 | lead | comp/build_comps.py; data/jcc_comps.db; docs/project/COMP.md; tests/test_comp.py |
+| COMP-102 | 从 12 局提取 8 人阵容码 | Task | Comp | M2 | lead | comp/build_comps.py; data/jcc_comps.db; docs/project/COMP.md; tests/test_comp.py |
 | DATA-103 | 版本边界与 patch 注册表 | Task | Log | M1 | lead | tools/patch_registry.py; data/patches.json; docs/project/DECISIONS/ADR-0007-patch-boundary.md; tests/test_patch_registry.py |
